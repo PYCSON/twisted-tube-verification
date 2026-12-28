@@ -1,12 +1,22 @@
-# Verification for Spectral rigidity at the minimum counting density of a rapidly twisted tube
+# Spectral rigidity at the minimum counting density of a rapidly twisted tube
 
-Puyi Sun · Release candidate 0.1.0-rc.4
+**Puyi Sun** · 28 December 2026 · Preprint RC4 (0.1.0-rc.4) · **Not peer reviewed**
 
-This package accompanies an unreviewed preprint.
+[Read the paper (PDF)](waveguides.pdf) · [LaTeX source](waveguides.tex) · [Licences](LICENSE.md)
+
+How much can changes in the direction of twisting reduce the number of Dirichlet eigenvalues below a given energy? The paper studies a rapidly twisted annular sector. It describes how attaining the minimum along a sequence constrains counts at lower frequencies, gives a sharp square-root stability estimate, and presents a two-layer cross-section where the rigidity fails.
 
 ## Reproduce the computations
 
-Run `python3 -I -B reproduce.py` in the extracted software directory. In the manuscript bundle run `python3 -I -B anc/reproduce.py waveguides.tex` from the root to check the parameter table against the manuscript as well. Use CPython 3.10 or later in ordinary mode with assertions enabled. The reference run used CPython 3.12.16. No dependencies outside the standard library and no network access are needed. Use LF line endings.
+Download the repository and run the following command from its root.
+
+```sh
+python3 -I -B reproduce.py waveguides.tex
+```
+
+To rebuild the paper, run `pdflatex -no-shell-escape waveguides.tex` three times with a full TeX Live installation.
+
+Use CPython 3.10 or later in ordinary mode with assertions enabled. The reference run used CPython 3.12.16. No dependencies outside the standard library and no network access are needed. Use LF line endings.
 
 The runner compares SHA-256 digests, checks the fourteen finite parameter rows against the primary implementation, executes the checks in isolated subprocesses and compares their standard output with the logs under `expected/`. Stop on any nonzero exit, failed assertion or output mismatch. Do not run with -O. `rows.txt` is the exact 14-line excerpt of the finite part of Table 1. The analytic last row is handled separately in the paper.
 

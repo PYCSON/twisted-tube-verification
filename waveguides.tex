@@ -1,0 +1,950 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=28mm,top=26mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{booktabs,fancyhdr,tikz,hyperref}
+\definecolor{deep}{HTML}{153752}
+\definecolor{tealblue}{HTML}{006B68}
+\hypersetup{colorlinks=true,linkcolor=tealblue,citecolor=tealblue,urlcolor=tealblue,
+pdfauthor={Puyi Sun},pdftitle={Spectral rigidity at the minimum counting density of a rapidly twisted tube}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep}Rapidly twisted tubes}
+\fancyhead[R]{\small\sffamily\color{tealblue}Minimum density and rigidity}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\cost}{\mathcal U}
+\newcommand{\wk}{W_*}
+\newcommand{\kk}{K_*}
+\newcommand{\ds}{d_*}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\color{deep}\bfseries Spectral rigidity at the minimum counting density of a rapidly twisted tube}
+\author{Puyi Sun}
+\date{28 December 2026 \quad\textperiodcentered\quad Preprint \quad RC4}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the Dirichlet Laplacian in a rotating annular sector. At distance \(x\) along either end the angular speed has magnitude \(x\) almost everywhere. The direction may reverse arbitrarily often. Among tubes with compact resolvent we determine the least subsequential value of the counting function at energy \(T^2\), normalized by \(T^4\). Attaining this value along a sequence forces a single limiting counting profile at every lower relative frequency. We obtain the optimal square-root order of stability and an integral formula for its two one-sided coefficients. A separate geometric bound shows that attaining the minimum at frequency \(T\) along a sequence requires at least a constant times \(T^2\) disjoint short intervals with excursions of fixed amplitude. Between one half and three fifths of the optimizing frequency the profile has a strict minimum at the left endpoint and an interior maximum exceeding the one-way value by more than \(17.7\%\). Allowing two radial layers of different angular widths destroys this rigidity even after matching the minimum exactly. The proof reduces a signed combination of two counts to an optimization over paths. A return-tree inequality excludes nonperiodic improvements. Several scalar inequalities in that argument are certified by exact rational subdivision.
+\end{abstract}
+
+\noindent\textit{Keywords.} Dirichlet Laplacian, twisted waveguide, eigenvalue counting, spectral optimization, stability. \quad \textit{MSC 2020.} 35P20, 58J50, 49Q10.
+
+\section{The extremal problem}
+A rapidly rotating cross-section repeatedly interrupts lines parallel to the axis. Reversing the rotation can lengthen some of the resulting intervals and split others. At a prescribed energy, the cost of an interval changes law each time a new longitudinal mode enters. Can reversals reduce the leading count, and how much freedom remains at a second energy if the first count is already optimal?
+
+Let \(D=\{(\rho,\phi):1<\rho<2,\ |\phi|<1/2\}\) in polar coordinates and set
+\[
+ \Omega_\theta=\{(s,R_{\theta(s)}u):s\in\R,\ u\in D\}
+\]
+with \(R_\alpha\) planar rotation by \(\alpha\). Angles are real lifts, in radians. The locally Lipschitz function \(\theta\) satisfies
+\[
+ |(\theta(\pm x))'|=x\quad\text{for a.e. sufficiently large }x>0.
+\]
+We require the Dirichlet Laplacian, defined by the closed form on \(H^1_0(\Omega_\theta)\), to have compact resolvent. This is a separate hypothesis. For example, the angle \(\operatorname{dist}(s^2/2,\tfrac12\Z)\) satisfies the speed condition but leaves a fixed open cylinder in the domain, permitting disjoint translates of a test function. Write
+\[
+ Z_\theta(T)=T^{-4}\#\{\lambda_j(-\Delta_{\Omega_\theta}^D)<T^2\},\qquad
+ P=\inf_\theta\liminf_{T\to\infty}Z_\theta(T).
+\]
+Multiplicities are included. The infimum ranges over the admissible angles just specified.  We suppress \(\theta\) when there is no ambiguity.
+
+\subsection{Results}
+Define the cost of a longitudinal interval and the average of a periodic path by
+\begin{equation}\label{Q}
+ F(x)=\sum_{j\ge1}(1-j^2/x^2)_+,\qquad
+ Q_r^f(d)=\frac{(2r-d)f(r+d)+2\int_0^d f(v)\dd v}{2r+d},\quad 0\le d\le 2r.
+\end{equation}
+Set \(F(0)=0\). For \(r>0\) let \(\ds(r)\) be the least minimizer for \(f=F\), in particular zero for \(r\le1\). Write
+\begin{align}
+ \kk&=\frac{3}{4\pi^3},\qquad I=\int_1^\infty Q_r^F(\ds(r))\frac{\dd r}{r^3},
+ &\wk&=\int_1^\infty F(r)\frac{\dd r}{r^3}=\frac{\pi^2}{24},\label{I}\\
+ L(a)&=\frac{\kk}{a^2}\int_1^\infty Q_{ar}^F(a\ds(r))\frac{\dd r}{r^3},
+ & B_*&=\kk\wk=\frac1{32\pi}.\label{L}
+\end{align}
+The identity for \(\wk\) follows by integrating each mode, which gives \(1/(4j^2)\). The one-way law \(\theta(\pm x)=x^2/2\) has limit \(B_*\), as also follows from the straight paths below.
+
+\begin{thm}[Minimum and rigidity]\label{main}
+We have \(0<P=\kk I<B_*\), attained as a subsequential limit on a single tube. There are \(C,\xi_0>0\) such that for every admissible tube and every \(T_j\to\infty\),
+\begin{equation}\label{rig}
+ \limsup_j Z(T_j)\le P+\xi\quad\Longrightarrow\quad
+ \limsup_j\sup_{0<a\le1} a^4|Z(aT_j)-L(a)|\le C\sqrt{\xi}
+ \qquad(0\le\xi\le\xi_0).
+\end{equation}
+If \(Z(T_j)\to P\), the convergence at relative frequencies is uniform on compact subsets of \((0,1]\). Throughout \(\mathcal B=[1/2,3/5]\),
+\begin{equation}\label{band}
+ \begin{gathered}
+ L(a)\ge L(1/2)+\tfrac12\kk(a^2-1/4),\qquad L(1/2)>1.02217B_* ,\\
+ L(.598)>L(.600)+.000024\,\kk .
+ \end{gathered}
+\end{equation}
+In particular every maximum on the band occurs in its interior. On this band the exponent in \eqref{rig} is optimal for deviations of either sign.
+\end{thm}
+
+For scale, the following enclosures use the one-way coefficient as the unit. Their derivation is in Section~\ref{numbers}.
+\[
+ .991729 < \frac{P}{B_*}<.991972,\quad
+ 1.02217 < \frac{L(1/2)}{B_*}<1.02771,\quad
+ 1.17761 < \frac{L(3/5)}{B_*}<1.18083 .
+\]
+Thus every minimizing sequence detects an oscillation of the normalized count on the \emph{same} tube. Here \(a\) is a frequency ratio, so \(a=3/5\) tests energy \(9T_j^2/25\). The conclusion concerns counting functions. It gives neither a classification of all optimizing angles nor a remainder uniform in the tube at finite energy. Theorem~\ref{sharp} specifies the leading constants in the stability law.
+
+There is a geometric distinction even before one computes the exact minimum. If the amplitude of every local two-sided excursion on the scale \(1/x\) tends to zero, the smallest attainable limiting count is strictly larger than \(P\). Proposition~\ref{reference} gives the sharp threshold in this subclass. Corollary~\ref{many} gives a quantitative necessary condition for low counts. Neither result requires the general minimization over paths.
+
+\begin{thm}[Dependence on width]\label{boundary}
+Translating the angular interval by a piecewise continuous function of the radius, as specified in Section~\ref{spectral}, preserves Theorem~\ref{main}. There exist connected two-layer sections with the same optimum \(P\) for which every sequence attaining that optimum satisfies
+\[
+ \limsup_j\sup_{a\in\mathcal B}\big[Z(aT_j)-L(a)\big]<0.
+\]
+The angular width can also be chosen smooth in the radius.
+\end{thm}
+
+\subsection{Relation to spectral asymptotics}
+For infinite-volume domains the geometry of confinement affects the leading spectral law. Van den Berg \cite{V} studied this dependence for shrinking horns. Here the transverse section keeps its area along the tube. In the literature on twisting, Briet, Kova\v{r}\'ik, Raikov and Soccorsi \cite{BR} studied eigenvalue accumulation below the essential spectrum. The present problem concerns the high-energy count in the compact-resolvent regime.
+Krej\v{c}i\v{r}\'ik \cite{K} studied discreteness for diverging twisting and raised the question of the counting asymptotics. Barseghyan and Khrabustovskyi \cite{BK} obtained moment estimates. Schubr \cite{S0,S} studies counting asymptotics for rapidly twisting tubes, including the effect of widths and stability under perturbations of the angle. In particular \cite[Definition~1.2 and Theorem~6.2]{S} permits a \(C^1\) angle to differ from an admissible reference of eventually fixed direction by a term tending to a constant on each end. This already allows infinitely many changes of direction. We ask how low the count can be when no such reference is imposed. Our angles are locally Lipschitz. Even at the same speed bound, the optimum lies strictly below the threshold for vanishing excursions. The latter condition includes finite-limit perturbations of arbitrary eventually monotone angles within our class, by Section~\ref{reversal}. The proof uses no asymptotic theorem from these references.
+
+\paragraph{Proof strategy.}
+We first solve a real-variable problem for arbitrary paths and a small signed change of the cost. A periodic minimizer exists because every crossing can be paid for by surrounding returns, even when returns of opposite signs overlap. Sections~\ref{weights}--\ref{tree} prove this claim. Section~\ref{grid} estimates the total effect of changes of minimizer. Section~\ref{spectral} passes between these costs and two spectral counts on a common partition. The negative coefficient requires a separate exterior argument. Sections~\ref{rigid} and~\ref{var} prove the main theorems. Appendix~\ref{cert} gives the interface to the rational computations.
+
+\section{Visits between two walls}\label{walls}
+Fix \(0<a\le1,\ |t|\le\tau=10^{-14}\) and put
+\[
+ f(x)=F(x)+ta^2F(ax).
+\]
+For a 1-Lipschitz path \(X:[0,H]\to\R\) and \(r>0\), integrate over lower walls \(u\) with Lebesgue measure. For each \(u\) count every component of \(\{w:u<X(w)<u+r\}\), with its duration \(\ell\), including components cut by the time endpoints. Write \(\cost_r f\) for the integral of the sum of \(f(\ell)\). The time and path arguments will be implicit. In particular \(\cost_r\ell=rH\).
+
+\begin{lem}[Local optimization]\label{local}
+For all \(H,r>0\), with \(m_r(t)=\min_{0\le d\le2r} Q_r^f(d)\),
+\begin{equation}\label{cell}
+ Hm_r(t)-2r\ \le\ \inf_X\cost_r f\ \le\ Hm_r(t).
+\end{equation}
+\end{lem}
+
+\paragraph{Cuts and periodic paths.}
+The kernel is the integral of the number of \(j^2/\ell^2<E\) for \(j\ge1\) against \((1+t\one_{[0,a^2]}(E))\dd E\) on \([0,1]\). The density is nonnegative. Cutting an interval reduces its count by at most one at each energy, by interlacing. A time cut therefore reduces the path cost by between zero and \(2r\). Enlarging the available open time set cannot reduce the cost, by the same Dirichlet comparison. If \(A_H\) is the infimum, partitioning a long path and concatenating translated near minimizers give
+\[
+ A_H/H\le\liminf_{L\to\infty}A_L/L\le\limsup_{L\to\infty}A_L/L\le(A_H+2r)/H .
+\]
+The unused piece has cost at most \(2rH\) since \(f(\ell)\le2\ell\). This proves existence of the limit and shows that it differs from \(A_H/H\) by a number in \([0,2r/H]\).
+
+Repeat an ascent of length \(r\) followed by a descent of length \(d/2\), both at unit speed. The net rise is \(r-d/2\). Per period, the lower walls of complete upward crossings have mass \(r-d/2\). Each such crossing contains one full descent and takes \(r+d\). Both types of same-wall returns have density \(1/2\) in duration on \((0,d)\). These statements follow by shifting the wall between consecutive minima, and between a minimum and the preceding peak. At \(d=2r\) the triangle is closed and only returns occur for almost every wall. For example, for \(0<d<2r\) the last minimum below the lower wall initiates the crossing ascent. Its peak is below the upper wall, the next minimum is above the lower wall and the next peak reaches the upper wall. Translating the lower wall through the interval between those two minima gives the stated crossing mass. Integrating both return families and dividing by \(r+d/2\) gives \eqref{Q}. Cutting a long periodic string changes only the endpoint contributions, bounded by the cut estimate. For \(r\le1\) straight motion has zero cost. It remains to bound the average of an arbitrary path from below for \(r>1\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.22cm,y=1.17cm,>=stealth, font=\small]
+\fill[tealblue!7] (0,.5) rectangle (6.35,2.5);
+\draw[->] (-.15,0)--(6.6,0) node[right]{time};
+\draw[->] (0,-.12)--(0,3.6) node[above]{\(X\)};
+\draw[deep,dashed] (0,.5)--(6.35,.5) node[right]{\(u\)};
+\draw[deep,dashed] (0,2.5)--(6.35,2.5) node[right]{\(u+r\)};
+\draw[deep,thick] (0,0)--(2,2)--(2.75,1.25)--(4.75,3.25)--(5.5,2.5)--(6.25,3.25);
+\draw[tealblue,line width=1.65pt] (.5,.5)--(2,2)--(2.75,1.25)--(4,2.5);
+\draw[<->] (.5,.23)--(4,.23) node[midway,below,fill=white,inner sep=1pt]{\(r+d\)};
+\draw[<->] (2,2.23)--(2.75,2.23) node[midway,above,inner sep=1pt]{\(d/2\)};
+\fill[tealblue] (.5,.5) circle (1.8pt) (4,2.5) circle (1.8pt);
+\end{tikzpicture}
+\caption{One crossing in the periodic trial with \(r=2\) and \(d=3/2\). A backward leg adds twice its own duration to the time between the walls.}
+\end{figure}
+
+\paragraph{Reduction to polygons.}
+Fubini's theorem gives the identity
+\begin{equation}\label{hinge}
+ \cost_r(\ell-v)_+=\int_0^{(H-v)_+}(r-\osc_{[w,w+v]}X)_+\dd w \qquad(0\le v\le H).
+\end{equation}
+Indeed, a time window must fit inside a single visit. Pairing with the finite distributional second derivative of \(f\) on bounded intervals recovers \(\cost_r f\), since \(f\) vanishes near zero. This proves continuity under uniform path convergence, small clock dilations and width changes. Replace short chords by two legs of slopes \(+1,-1\), combining adjacent collinear legs. Perturb the lengths so that no nonzero rational combination of them lies in the rational span of \(1,r\), allowing an arbitrarily small change of \(H\). Distinct vertex heights then differ neither by zero nor by \(r\) in absolute value.
+
+\paragraph{Return trees.}
+A positive return starts and ends on the lower wall and stays strictly between the two walls in its interior. Its height is the maximum displacement above the lower wall. A negative return is its reflection. Excursions of one sign are nested or disjoint. Raising the base of a positive excursion decreases its length at rate two, until it dies at a peak or splits at a valley into two excursions whose lengths sum to the incoming length. Extend each excursion downwards until it would meet an endpoint of the path, merge into an ineligible excursion, or reach height \(r\). The one-sided limits are the roots of a finite forest. Indeed the walls split at the vertex heights and their translates by \(\pm r\) into finitely many intervals on which the endpoint legs are fixed. Nodes at a common boundary have no effect on the integral. Opposite forests can overlap in time.
+
+Replace a positive excursion of length at most one by the upper tent with the same endpoints and duration. For a lower wall below the base this only removes available times, since the tent dominates the old path. For any other lower wall, affected visits are isolated by the two endpoints and cost zero. The reflected change works for negative excursions. If two child lengths sum to less than one, make this change just below the fork, removing at least two turns. For example, two peaks \(p,q\) separated by a valley \(v\) are replaced by \(p-v+q\). More generally the new peak is an alternating sum of consecutive old extrema, with coefficient sum one, by the unit slopes. The groups for surviving extrema are disjoint. Differences remain nonzero integer linear forms in the original leg lengths, so genericity persists. After finitely many steps every fork has combined length at least one. It suffices to prove the lower bound for these reduced paths.
+
+\section{A subadditive bound for crossing costs}\label{weights}
+In this section \(r>1\). Set
+\[
+ B_0(x)=2x/3-1/2,\quad g_0=B_0-F,\quad J_0(x)=-\int_0^x g_0(v)\dd v,
+\]
+\[
+ B(x)=B_0(x)+ta^2 B_0(ax),\quad g=B-f,\quad J(x)=J_0(x)+taJ_0(ax),
+ \qquad \delta=m_r(t)-B(r).
+\]
+A subscript zero denotes the unperturbed quantity. Using the sum of squares and writing \(v=\{x\}\), \(P_3(v)=v(v-1/2)(v-1)\), we get for \(x>0\)
+\begin{equation}\label{primitive}
+ J_0(x)=\tfrac16-\frac{P_3(v)}{3x},\qquad
+ \Delta(x)=\frac1{6x}-g_0(x)=\frac{v(1-v)}x\left(1-\frac{v-1/2}{3x}\right).
+\end{equation}
+On \([0,1]\), \(J_0=x/2-x^2/3\). These formulas give
+\[
+ |g_0|\le\tfrac12,\quad |xg_0|\le\tfrac16,\quad |xg'_0|\le\tfrac43,\quad
+ 0\le J_0\le\tfrac3{16},\quad |J_0(x)-1/6|\le1/(62x).
+\]
+Here and below derivative estimates apply on each smooth piece. Use
+\(F'=k(k+1)(2k+1)/(3x^3)\) for \(k=\lfloor x\rfloor\), and
+\(\max|P_3|=\sqrt3/36\) on the unit interval. For \(x\ge1/2\) we will use
+\begin{equation}\label{j}
+ J_0(x)\ge .153,\quad J'_0(x)\le j_+(x)=
+ \begin{cases}1/6&x<1,\\ .0851/x&x\ge1,\end{cases}
+ \quad J_0''(x)\ge-\min(2/3,1/x).
+\end{equation}
+For the lower bound only \(1\le x\le1.25\) needs a further check. There \(J_0-15/98\) has the sign of \(4-45v+147v^2-98v^3\). Up to \(v=.2\) the last two terms dominate \(127.4v^2\), giving a quadratic of negative discriminant. The cubic then increases up to \(1/4\). For the derivative use \(xJ_0'=1/12-(v-1/2)^2+P_3(v)/(3x)\le1/12+1/576\) for \(x\ge1\). Finally \(2/3-F'\le1/(k+1)\) and \(J_0'\) is continuous. Both \(J-J_0\) and its derivative have modulus at most \(\tau\).
+
+Cancellation of the affine part gives
+\begin{equation}\label{affine}
+ (2r+d)(Q_r^f(d)-B(r))=2J(d)-(2r-d)g(r+d).
+\end{equation}
+Consequently \(|\delta_0|\le1/(6r)\), using \(d=0\) for the upper bound. Also \(r|\partial_t(Q_r^f(d)-B(r))|\le3/16+1/6=17/48\) uniformly in \(d\). Taking minima gives \(r|\delta-\delta_0|\le\tau\).
+
+\begin{table}[ht]
+\centering
+\caption{Rational parameters. For \(n=\lceil r\rceil=2\) use rows 1--9, 12, 14 according to \(r\). For \(3\le n\le10\) use row 13 when \(y=n-r\le3/7\), otherwise row 10 for \(n=3\) and 11 for \(n\ge4\). Either valid row works at a shared endpoint. Row 15 is analytic.}\label{rows}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Row&\(l\)&\(u\)&\(D\)&\(M\)&\(k\)&\(\vartheta\)&\(\epsilon\)\\
+\midrule
+1&1&1.25&0.067&0.14&0.31&0.7&0.22\\
+2&1.25&1.3&0.109&0.164&0.31&0.76&0.115\\
+3&1.3&1.34&0.134&0.179&0.31&0.82&0.08\\
+4&1.34&1.36&0.144&0.186&0.31&0.86&0.06\\
+5&1.36&1.375&0.1497&0.1895&0.31&0.88&0.048\\
+6&1.375&1.39&0.1515&0.1908&0.312&0.88&0.044\\
+7&1.39&1.42&0.1486&0.1901&0.324&0.88&0.048\\
+8&1.42&1.46&0.1391&0.188&0.342&0.83&0.075\\
+9&1.46&1.5&0.1244&0.184&0.358&0.8&0.09\\
+10&2&3&0.128&0.195&0.382&0.76&0.079\\
+11&3&10&0.112&0.195&0.382&0.7&0.1\\
+12&1.5&1.65&0.108&0.18&0.424&0.75&0.13\\
+13&2&10&0.069&0.18&0.56&0.72&0.2\\
+14&1.65&2&0.043&0.16&0.59&0.75&0.28\\
+15&10&\(\infty\)&.078&.20&.52&.46&.20\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lem}\label{charge}
+With the parameters of Table~\ref{rows} and \(l\le r\le u\), define
+\[
+ K(v)=\frac{J(v)-\delta v}{1-v/(2r)},\qquad
+ W(v)=\min\{M,kv,K(v)\}\quad(0\le v<2r)
+\]
+and \(W(v)=M\) for \(v\ge2r\). Then \(W\) is nonnegative and subadditive,
+\begin{equation}\label{caps}\begin{gathered}
+ 2r\delta\le D,\quad P_r(v):=r[g(r+v)+\delta]\le W(v)\quad(v\ge0),
+ \\ (1-v/(2r))W(v)\le J(v)-\delta v\quad(0\le v\le2r).\end{gathered}
+\end{equation}
+\end{lem}
+\begin{proof}
+The upper bound by \(K\) follows from \eqref{affine}. Testing \(0,y\) bounds \(2r\delta_0\) by the smaller of
+\begin{equation}\label{tests}
+ A=2y(1-y)\left(1+\frac{y-1/2}{3r}\right)-\frac13,\quad
+ \frac{2r}{2r+y}\left[\frac y{2n}+\frac23(y-1/2)(1-y)\right].
+\end{equation}
+Similarly \(P_{r,0}(y)\) is bounded by \(A/2+r/(6n)\) and by
+\(yr(1+1/(3n)-2y/3)/(2r+y)\). For finite rows the rational check \texttt{check} in Appendix~\ref{cert} gives
+\(2r\delta_0\le D-10^{-6}\) and
+\(P_{r,0}(y)\le\min(M-10^{-6},(k-10^{-6})y)\).
+On row 15 the maximum of \(y/22+2(y-1/2)(1-y)/3\) is less than .077 and the second bound on \(P_{r,0}(y)\) is at most
+\((3/16)(1+1/33)^2<.1991\).
+
+Since \(g_0\) is convex between integers and its integer values \(1/(6j)\) decrease, \(P_{r,0}(0)\le0\) extends the constant bound to every \(v\). Perturbation costs at most \(2\tau\). The linear bound is only needed up to 1. At \(0\) use the straight trial, at 1 the constant cap and at \(y\ge.001\) the slack just proved. On finite rows with \(0<y<.001\) only rows 13 and 14 apply, and the trial \(d=y\) yields
+\[
+ P_r(y)\le\frac{2r}{2r+y}(J(y)+y g(n))\le y(1/2+1/(6n)+2\tau)<(k-.004)y .
+\]
+Between \(0,y,1\) use convexity at \(t=0\). The perturbation has Lipschitz constant at most \(20\tau\), so departure from its chord costs at most \(40\tau v\), covered by the endpoint slack. Merge coincident nodes. On \([0,1]\), \(K''=-m_r(t)/(r(1-v/(2r))^3)\le0\). On row 15, \(K'(0)\le1/2+1/(6r)+2\tau<k\), which suffices directly.
+
+Since \(D<.153-\tau\), \(K\) diverges to \(+\infty\) at \(2r\) from below. The last inequality of \eqref{caps} holds also at \(2r\). We have \(K(1/2)\ge1/6-2\tau\), and \(K\ge.153-\tau\) above \(1/2\) on its domain by \eqref{j}. Thus
+\begin{equation}\label{w}
+ W(v)\ge w_0(v)=
+ \begin{cases}\min(kv,.33v,M)&v\le1/2,\\ \min(kv,.15,M)&v>1/2.\end{cases}
+\end{equation}
+The minimum of the three concave functions on \([0,1]\) is concave and vanishes at zero. This implies subadditivity when the arguments sum to at most one. Two arguments at least \(1/2\) cost at least .28 in total, exceeding \(M\). For a smaller argument \(v\le1/2\) and larger one at least \(1/2\), bound the upward slope from the larger argument by \(W(v)/v\) for \(v>0\). Concavity suffices up to one. Above one, row 1 is capped and all other rows have \(W(v)/v\ge.30\) for the smaller argument. At an uncapped point \(x>1\) we have
+\[
+ K'=\frac{J'+(K-J)/x}{1-x/(2r)},\quad
+ J<M-(M-D)x/(2r),\quad 1-x/(2r)\ge(J-D)/(M-D).
+\]
+For finite rows \texttt{halfcheck} certifies the upper slope .30. On row 15, \(x\ge r\) is capped since \(J\ge.153-\tau>(M+D)/2\). Otherwise use
+\(2(.0851+.20-.153+2\tau)<.30\). Integration proves the claim.
+\end{proof}
+
+\section{Assigning the cost of a crossing}\label{charging}
+For a unit-speed polygon the total visit mass is \(H+r\). Initial visits have mass \(r\), and subsequent entries have unit Jacobian on each leg. The visits touching time endpoints have mass at most \(2r\). Using the first moment, the affine terms and the boundedness of \(g,\delta\) give
+\begin{equation}\label{balance}
+ \cost_r f-m_r(t)H
+ =\int_{\rm returns}(-g(\ell)-\delta)\dd u
+ -\int_{\rm crossings}(g(r+d)+\delta)\dd u+O(r).
+\end{equation}
+Integrals count multiplicity. For a complete crossing \(d\) is twice the time spent moving backwards.
+
+Let \(T\) be a positive root with base \(v\), height \(h\le r\) and length \(L\). For \(0<p<h\) let \(z_T(p)\) be twice the descent time before the first hit of \(v+p\) in the root. Put \(z_T(p)=L\) for \(p>h\). Reflect negative excursions before using these definitions. Put
+\[
+ C^+(T)=\frac1r\int_0^r W(z_T(p))\dd p,\quad C^-(T)=C^+(T^{\rm rev}),\quad
+ R(T)=2\int_T(-g(\ell)-\delta)\dd u,
+\]
+where the last integral includes the whole return tree. Let \(C(T)\) be the larger of \(C^\pm(T)\) if \(h<r\), and their sum if \(h=r\).
+
+It is convenient to use a mesh in this section. After the reduction of Section~\ref{walls}, approximate the finitely many leg lengths by multiples of \(\Delta_{\rm mesh}=r/N\), \(N\) a positive integer tending to infinity. Only the leg lengths and the width have to be on this mesh. For large \(N\) this keeps the order of vertex heights, and of heights relative to translates by \(r\). The forks persist and their child-length sums remain above one. Indeed every such sum at a valley or peak is an integral linear combination of the leg lengths (locate the two outer hits on fixed legs). Equality with one was excluded by the generic perturbation. These arguments concern turning vertices, not subdivisions of a straight leg. We prove the lower bound on these mesh paths and pass back by \eqref{hinge}. This avoids assuming continuity of the charge assigned to any individual root.
+
+\begin{lem}\label{pay}
+On a reduced mesh path the crossing integral in \eqref{balance} is at most \(\frac12\sum_T C(T)\).
+\end{lem}
+\begin{proof}
+Translate the path to begin at zero. In the next two paragraphs measure both coordinates in mesh units. Pair each up-step from level \(v\) with the first subsequent step returning to \(v\), if one exists. Its arc consists of these steps and everything between them. Call the arc eligible if its highest level is at most \(v+N\). Indeed at every wall \(v+\lambda\), \(0<\lambda<1\), its two boundary steps cut out exactly a positive return in that case, and none otherwise. Every positive return at a nonintegral wall occurs this way. These arcs are disjoint in their interiors or nested. The maximal eligible ones are precisely the positive roots, taking the wall down to \(v\) from above. Reflect to get negative roots.
+
+Consider an upward crossing between \(k+\lambda\) and \(k+N+\lambda\). All its down-steps are whole steps, with both a previous and a subsequent up-step across the same edge within the crossing. The previous match gives an eligible positive arc and the subsequent match an eligible negative arc, since all intervening heights are between \(k+1\) and \(k+N\). Allocate each down-step once to the maximal positive root containing its positive match, and separately to the maximal negative root containing its negative match. Return to physical units. In each partition twice the grouped backward times \(d_i\) sum to \(d\). By subadditivity and \eqref{caps} the two partitions together pay for \(g(r+d)+\delta\) by assigning \(W(d_i)/(2r)\) to each group. More explicitly, if \(\mathcal P_+,\mathcal P_-\) are the two lists of groups, then
+\[
+ 2r[g(r+d)+\delta]\le 2W(d)\le
+ \sum_{i\in\mathcal P_+}W(d_i)+\sum_{i\in\mathcal P_-}W(d_i).
+\]
+For a straight crossing the lists are empty and \(W(0)=0\). Reflect for downward crossings.
+
+If an upward crossing uses a positive root, the crossing contains its initial base contact. Otherwise it would start inside the root, with lower wall above the base, making its upper wall unreachable inside and forcing another lower-wall hit before leaving. Thus the lower wall lies strictly below the base \(v\), and the upper wall is \(v+p\) for \(0<p<r\). Every descending step in the traversed part has its previous match inside the root. Conversely, the steps charged to this root are all in that part. If the first hit of \(v+p\) occurs in the root, let \(s_p\) denote the elapsed time from its initial contact to that hit. The two directed travel times have sum \(s_p\) and difference \(p\), so \(d_i=s_p-p=z_T(p)\). If the upper wall is above the peak, the crossing traverses the entire root and \(d_i=L=z_T(p)\) by zero net displacement. For this wall at most one crossing uses that contact. The wall measure is \(\dd p\), so this direction costs at most \(C^+/2\), and time reversal gives \(C^-/2\) for the other direction.
+
+If \(h<r\), use in both directions would give points below the base on both sides, connected to the root along pieces staying strictly below \(v+r\). The maximum over the combined compact interval is strictly below \(v+r\). The nearest hits on either side of a sufficiently slightly lower level would give a larger eligible return. This contradicts maximality, including for an endpoint-limited root since both outside hits have been supplied. If \(h=r\) we keep both charges. Reflection gives the negative-root statement. Mesh walls form a null set.
+\end{proof}
+
+In particular the factor two in \(R(T)\) inverts the factor \(1/2\) in Lemma~\ref{pay}. The use of the actual first-hit times is essential here. We have not assumed that \(W\) is increasing.
+
+\section{An inequality for every return tree}\label{tree}
+\begin{prop}\label{treeprop}
+Every reduced tree satisfies \(R(T)\ge C(T)\).
+\end{prop}
+\begin{proof}
+Use induction on the number of forks. Write \(s=h/r,\ E=L-2h\). At each fork let \(A,B'\) be the child lengths, \(\ell=\min(A,B')\), and \(w\) twice the smaller child height. Define \(\nabla J=J(A)+J(B')-J(A+B')\). Integration on each branch, where length falls at rate two, gives
+\begin{equation}\label{identity}
+ R=J(L)-\delta L+\sum\nabla J,\qquad E=\sum w,\qquad
+ w\le\min(\ell,2h).
+\end{equation}
+For the second identity, subtract twice the height recursively, continuing through the taller child. Each child sum is at least one.
+
+If \(\ell<1/2\), then \(\nabla J\ge\ell/4\). Indeed, if the longer length is at most one its primitive is at least \(1/6\), while the combined length lies in \([1,1.5]\) and its primitive is at most \(1/6\) at zero perturbation. Otherwise the increment of \(J_0\) is at most \(\min(.095\ell,2/62)\). Subtracting this divided by \(\ell\) from \(1/2-\ell/3\), splitting at .4, leaves more than \(1/4+2\tau\). For \(\ell\ge1/2\), \eqref{j} gives \(\nabla J\ge2(.153)-1/6-1/62-3\tau>.123\). For \(\ell\ge1\) we also have
+\(\nabla J\ge1/6-5/(124\ell)-3\tau\). These bounds imply \(\nabla J\ge Dw/(2r)\). For \(\ell<1\) use \(D/(2r)\le.1515/2\). In the last range subtract \(D\ell/(2r)\) up to \(2r\) and use concavity with the two endpoint checks. Above \(2r\) subtract \(D\) and use monotonicity of the lower bound. Therefore
+\begin{equation}\label{coarse}
+ R\ge J(L)-Ds\ge J(L)-D\min(1,L/(2r)).
+\end{equation}
+
+\paragraph{Tents and small heights.}
+A tent costs \(C=(1-s)W(L)\), covered by \eqref{caps}, including \(s=1\). Otherwise \(L\ge1\). Suppose \(s\le.25\) on finite rows or \(s\le.46\) on row 15. If any fork has \(\ell\ge1/2\), retain its contribution separately in \eqref{coarse} to get \(R\ge.153-\tau+.123-2Ds>M\). If every fork has \(\ell<1/2\), the sum in \eqref{identity} is at least \(E/4\). Before a first hit the doubled descent time is at most \(E\), since at least \(h\) of descent follows the maximum. Thus
+\[
+ C\le(1-s)W(L)+skE.
+\]
+For \(L\le2r\) use \(1-s=1-L/(2r)+E/(2r)\), \eqref{caps} and \(M/(2l)+sk<1/4\). For \(L>2r\),
+\[
+ R\ge.153-\tau-Ds+(1/4-D/(2r))E>M
+\]
+by \(E>2r(1-s)\) and the row bounds.
+
+\paragraph{Following the tallest child.}
+At each split along the path to the highest point write \(A_i\) for the length of the side subtree \(T_i\), \(B_i\) for that of the continuing child, \(x_i\) for the height of the split above the base and \(p_i=(h-x_i)/r\). We have \(B_i\ge2rp_i\) and \(B_i\ge1/2\). Otherwise both heights are below \(1/4\). Neither child can contain a fork since the two tents at a deepest fork would have total length below one. Both lengths would then be below \(1/2\), again impossible.
+
+Read side excursions before the maximum forward and those after it backward. With \(R_i=R(T_i)\), set
+\[
+ C_i=\frac1r\int_0^{rp_i}W(z_{T_i}(v))\dd v,\qquad
+ R_i\ge C_i+(1-p_i)W(A_i),\qquad C_i\le p_i\min(kA_i,M).
+\]
+The first inequality follows by induction on the side subtree, whose height is at most \(rp_i\), using the full-length part of the clock beyond the side height. For \(C_0=C-(1-s)W(L)\) we have
+\begin{equation}\label{C0}
+ C_0\le\sum_i C_i,\qquad C_0\le sM\ \ (s<1),\qquad C_0\le2M\ \ (s=1).
+\end{equation}
+To see the first bound, each descent before first reaching a level below the maximum occurs in a side excursion attached below that level. A completed excursion contributes its whole length to the doubled descent time, since the level must exceed its top. A partially traversed excursion contributes its translated first-hit clock. Apply subadditivity to the excursions actually visited, then add omitted nonnegative terms. In detail, fix a direction and a level \(0<q<h\) away from vertex heights. Apart from the side excursions, the ascent to the maximum is increasing. Among the excursions encountered before that first hit, each contributes \(z_{T_i}(q-x_i)\), including the value \(A_i\) for a completed excursion. Thus subadditivity bounds the price by a sum of nonnegative terms, each supported for the purpose of this bound on \(x_i<q<h\). Integration with \(v=q-x_i\) gives precisely the allowances \(C_i\). The two readings use disjoint side lists. Telescoping \eqref{identity} along the tallest branch gives
+\begin{equation}\label{spine}
+ L=2h+\sum_i A_i,\qquad
+ R=J(L)-2h\delta+\sum_i[R_i+J(B_i)-J(A_i+B_i)].
+\end{equation}
+
+\paragraph{Intermediate heights.}
+On finite rows let \(.25\le s\le\vartheta\), \(e=10^{-9}\), and set
+\[
+ j=\max\left(.153,\frac16-\frac1{62\max(1,2ls)}\right)-e,\qquad
+ Y=\begin{cases}0&j\ge M-(M-D)s,\\ M-j&\text{otherwise}.\end{cases}
+\]
+Here \(J(L)\ge j\). We claim
+\begin{equation}\label{deficit}
+ (1-s)W(L)+2h\delta-J(L)\le Y\min(1-s,E/(2h)).
+\end{equation}
+If \(Y=0\) use the constant cap. Otherwise for \(v=L/(2r)\le1\) multiply the last inequality of \eqref{caps} at \(L\) by \(s/v\). What remains is bounded by
+\((1-s/v)(W(L)-J(L))\), and \(1-s/v\le\min(1-s,E/(2h))\). For \(v>1\) use \(D\le j\) and \(E/(2h)\ge1-s\).
+
+Drop the index \(i\), write \(b=B_i,\ A=A_i,\ p=p_i,\ b_0=2lp\), and put
+\[
+ d_1=\min(.095,.0851/b_0)+e,\qquad
+ d_2=\min\left(.027,\frac1{62b_0}+\frac1{62(b_0+.5)}\right)+e
+\]
+with infinite quotients at zero. The increment \(J(A+b)-J(b)\) is at most \(Ad_1\) for \(A<1/2\) and \(d_2\) otherwise. For \(b<1\) use the nonpositive unperturbed increment in the first case and \(J_0(b)\ge1/6\) in the second. For \(b\ge1\) use \eqref{j} and \eqref{primitive}. The check \texttt{mid} gives
+\[
+ (1-p)\min(2M,.30)\ge d_1+Y/(2ls),\qquad
+ (1-p)(\min(M,.15)-Y)\ge d_2.
+\]
+By \eqref{w} the corresponding summand in \eqref{spine} is at least
+\(C_i+Y\min(1-s,A_i/(2h))\). For large \(A_i\) use \(1-p_i\ge1-s\). Summing covers \eqref{deficit} and \eqref{C0}.
+
+\paragraph{Large heights, including full height.}
+Now \(s\ge\vartheta\). With \(z=2x_i\), use the mixed difference
+\[
+ H_J=J(A+b)-J(b)+J(b+z)-J(A+b+z).
+\]
+Listed from the peak down, \(b+z\) equals \(2h\) plus the preceding side lengths. Equation~\eqref{spine} becomes
+\[
+ R=J(2h)-2h\delta+\sum_i(R_i-H_{J,i}).
+\]
+Define
+\[
+ P_0=\min\{1-z/(2u),b/(2l),b/(b+z)\},\quad
+ V=J(A)-D\min(1,A/(2l)),\quad U=\min(kA,M).
+\]
+Use \(1-z/(2u)=1\) for infinite \(u\). Since \(b\ge2rp\) and \(2rp+z\le2r\), we have \(P_0\ge p\). We need
+\begin{equation}\label{mixed}
+ H_J\le\max\{\epsilon V+(1-\epsilon)(1-P_0)w_0(A),\
+                         V-(1-\epsilon)P_0U\}.
+\end{equation}
+Indeed \(R_i\ge V\) by \eqref{coarse}. Mixing this inequality with induction in proportions \(\epsilon,1-\epsilon\) proves \(R_i-H_J\ge(1-\epsilon)C_i\) when the first entry suffices. If the second suffices use \(R_i\ge V\) and \(C_i\le P_0U\).
+
+Write \(H_0\) for the unperturbed difference. Integrating over \(A\), integrating \(-J_0''\) over the rectangle, and integrating over \(z\), respectively, yields
+\begin{align}
+ H_0&\le A\min\{j_+(b)+1/(6(b+z)),\,2z/3,\,z/b\},\label{mix1}\\
+ H_0&\le z(j_+(b)+1/(6(A+b))).\label{mix2}
+\end{align}
+For finite rows \texttt{side} verifies \eqref{mixed} for \(b\ge.5,\ 0\le z\le2u,\ A+b\ge1,\ b+z\ge2l\vartheta\). For \(0<A\le.5\) divide by \(A\). The perturbation of the divided difference is bounded by \(2\tau\), that of \(V/A\) by \(\tau\). Above .5 the corresponding undivided bounds are \(4\tau,\tau\). Deducting \(e\) on the unperturbed right therefore suffices. Zero side length is immediate.
+
+On row 15, \(b+z\ge9.2\). For \(A\ge.5\) use \(V\ge.075-\tau\), and for smaller \(A\) use \(V/A\ge1/3-.078/20-\tau\). If \(b\le4\), then \(P_0\le.2\). The large-side bound for \(H_0\) is \(.027+2/(62\cdot9.2)\), and the small-side bound for \(H_0/A\) is \(.095+1/(6\cdot9.2)\), using the increment estimates above. The second entry of \eqref{mixed} suffices. If \(b>4\), use \(2/(62\cdot4)+2/(62\cdot9.2)\) and \(.0851/4+1/(6\cdot9.2)\), respectively, covered by \(\epsilon V\) with the same normalization and perturbation margins.
+
+Finally
+\[
+ J(2rs)\ge M+s(D-M+\epsilon M),\qquad J(2r)\ge D+2\epsilon M.
+\]
+For finite rows use \texttt{halfcheck} and the full-height test. On row 15 use \(1/6-1/(62\cdot9.2)-\tau\). These inequalities cover \((1-s)W(L)+\epsilon C_0\) after subtracting \(2h\delta\), by \eqref{C0}. This closes the induction.
+\end{proof}
+
+\begin{proof}[Conclusion of Lemma~\ref{local}]
+The first integral in \eqref{balance} equals \(\tfrac12\sum_T R(T)\), since each complete return belongs to exactly one tree of its own sign. The right side is bounded below by \(-O(r)\) by Lemma~\ref{pay} and Proposition~\ref{treeprop}. The reductions of Section~\ref{walls} preserve the required lower bound. Taking the long-time limit and then applying the cut inequalities at the specified \(H\) proves \eqref{cell}.
+\end{proof}
+
+\section{Switching between optimal delays}\label{grid}
+Write \(G_t(d)=(2r+d)(Q_r^f(d)-m_r(t))\), \(R_t(d)=r(Q_r^f(d)-B(r))\).
+From \eqref{affine},
+\begin{align*}
+ \|R_t-R_0\|_\infty&\le17|t|/48,&\Lip(R_t-R_0)&\le3|t|,\\
+ \|G_t-G_0\|_\infty&\le3|t|,&\Lip(G_t-G_0)&\le6|t|.
+\end{align*}
+For instance the perturbation of the derivative of the right side of \eqref{affine} is bounded by \((1+1/2+8/3)|t|\). Multiplication by \(r/(2r+d)\) costs a factor at most \(1/2\), with an additional \(17|t|/96\) from its derivative. Continuity joins the estimates across all breaks.
+
+\begin{lem}[Finite list]\label{list}
+For nonintegral \(r>1\), with \(n=\lceil r\rceil,\ y=n-r\), all minimizers belong to the following list:
+\[
+ 0,\quad d_j=y+j,\qquad
+ \begin{cases}j=0 & 2\le n\le10,\\
+ 0\le j\le\lfloor n/2\rfloor & n\ge11.\end{cases}
+\]
+All listed delays are at most \(r\). At integral \(r\ge1\) the unique unperturbed minimizer is zero.
+\end{lem}
+\begin{proof}
+The integral case follows from \(J_0\ge0\) and \(g_0(r+d)\le1/(6(r+d))\) in \eqref{affine}, with equality in the latter at \(d=0\). For \(d\ge1\),
+\[
+ G_0(d)=\frac d{2(r+d)}+2J_0(d)-1/3+(2r-d)\Delta(r+d)-(2r+d)\delta_0 .
+\]
+For \(n\le10\) the check \texttt{target} proves \(G_0>10^{-6}\) over that entire range. For \(n\ge11,\ z=d/r\in[1/2,2]\), use
+\[
+ G_0\ge(1+z/2)\left(\frac z{(1+z)(2+z)}-.078\right)-\frac2{62\cdot5}>.04.
+\]
+For \(1\le d<r/2\) let \(d'\) be a nearest delay of the form \(y+j\), at distance \(b\le1/2\). It belongs to the list and \(d'\ge1/2\). The term with \(\Delta\) is at least \((1-1/60)b/2\) and vanishes at \(d'\). The other terms have total absolute derivative at most \(1/20+1/3+1/60=.40\) between these points. Thus \(G_t(d)-G_t(d')\ge.09b\). In particular the nonlisted endpoint \(d=1\) cannot minimize.
+
+On each of \([0,y]\) and \([y,1]\) we have \(R_0''\le-1/8\) in the interior. Indeed for \(x=r+d,\ k=\lfloor x\rfloor,\ c_k=\sum_{i=1}^k i^2\),
+\(c_k/(kx^2)\ge1/4\) and
+\[
+ F(x)-(2r+d)F'(x)=k-(3+2r/x)c_k/x^2\le0 .
+\]
+In differentiating \(r(2r-d)F(x)/(2r+d)\) twice, this makes the sum of the terms involving derivatives of the prefactor nonpositive. For the last term use \(F''=-6c_k/x^4,\ k\ge x/2,\ r\ge x/2\) and \((2r-d)/(2r+d)\ge1/3\).
+On a segment of length \(b\), at distance \(v\) from its left endpoint, the excess over the chord is at least \(v(b-v)/16\). Perturbation changes that excess by at most \(6\tau v(b-v)/b\). This suffices for \(b\ge.5\).
+
+For a short first segment put \(S=R_0(0)\), \(U_j=R_0(d_j)\). Direct subtraction gives
+\begin{align}
+ S-U_0&=\frac{y(n-1)P_n(y)}{6n(2n-y)(n-y)}\ge y/160\quad(0<y\le.6),\label{diff}\\
+ P_n(y)&=(6-8y)n^2+(6y^2-8y)n+3y^2.\nonumber
+\end{align}
+The polynomial decreases on \([0,1]\) and \(P_n(.6)/n^2\ge.15\). Perturbation changes the endpoint difference by at most \(3\tau y\), so the chord's excess over its right endpoint absorbs the error. For a short second segment the right endpoint at 1 has excess over the perturbed minimum at least \((10^{-6}-3\tau)/3\) for \(n\le10\), and at least \(.09(1-y)/3\) otherwise by comparison with \(y\). In either case its contribution to the chord dominates the error.
+\end{proof}
+
+\begin{lem}[Measure of near ties]\label{tie}
+Let \(D_r\) be the second least value minus the least in the unperturbed list for \(R_0\), counting ties. For \(z>0\),
+\begin{equation}\label{ties}
+ |\{n-1<r<n:D_r\le z\}|\le Cn^{5/2}(1+\log n)z .
+\end{equation}
+Only finitely many ties for first place occur in each open cell.
+\end{lem}
+\begin{proof}
+Take \(z<1/(100n^2)\), since otherwise the estimate is immediate. Put \(c=y(1-y)(2y-1)/3,\ N_j=n+j\). The entries are
+\begin{equation}\label{table}
+ S=y(1-y)-1/6+c/(2r),\qquad
+ U_j=\frac r{2r+d_j}\left(\frac{d_j}{2N_j}+\frac c{d_j}\right).
+\end{equation}
+For \(y\le.5\) hold \(r,c\) fixed and interpolate \(N_j=r+d\). The first term has derivative
+\(r(2r^2-d^2)/(2(r+d)^2(2r+d)^2)\ge1/(72r)\) for \(0<d\le r\). The second is nondecreasing. Thus only \(S,U_0\) can both be within \(z\) of the minimum and this requires \(y\le160z\).
+
+For \(y\ge.5\) differentiate along \(r=n-y\) and set \(C_j=2r/[d_j(2r+d_j)]\). Then
+\[
+ S'=1-2y+S/r,\qquad U'_j=1/(2N_j)-2U_j/r+C_j(S-U_j).
+\]
+By \eqref{diff}, if \(S\) is within \(z\) of the minimum then \(y>.6\). If \(U_j\) is also within \(z\), we have
+\[
+ (S-U_j)'=1-2y+3S/r-1/(2N_j)-(2/r+C_j)(S-U_j)<-.04,
+\]
+using \(S\le.10\), only \(j=0\) for \(n=2\), and \(r\ge2\) otherwise. For two near-minimal positive delays, \(i<j\),
+\begin{align*}
+ (U_i-U_j)'&=\frac{j-i}{2N_iN_j}+(C_i-C_j)(S-U_i)
+              -(2/r+C_j)(U_i-U_j)\\
+ &\ge (j-i)/(9n^2).
+\end{align*}
+Indeed \(C_i\ge C_j\), and the last two terms cost together at most \(4z\). Each difference is a rational function of bounded degree. On each of its boundedly many monotonicity intervals, the integral of the absolute derivative over the relevant subset is at most \(2z\), even for a disconnected subset. For \(n\ge11\), testing \(j=\lfloor\sqrt n\rfloor\) gives \(U_j\le1/\sqrt n\) using \(0\le c\le.033\). Since \(U_j\ge d_j/(12n)\), only \(j\le24\sqrt n\) can contribute. Summing the pair bounds with weights \(1/(j-i)\) yields \eqref{ties}. The same derivative bounds and rationality give finiteness of minimum ties.
+\end{proof}
+
+Define \(S_a(t)=\kk\int_1^\infty m_r(t)r^{-3}\dd r\). We conclude that
+\begin{equation}\label{support}
+ 0\le\kk I+t a^4L(a)-S_a(t)\le Ct^2
+\end{equation}
+uniformly in \(a\). Indeed \(Q_r^{F(a\,\cdot)}(d)=Q_{ar}^F(ad)\). The old minimizer remains optimal for \(D_r>|t|\) by the \(17/48\) bound. On the remaining set the cost of keeping it is at most \(|t|/r\). Now \eqref{ties} leaves the summable majorant \(Cn^{-3/2}(1+\log n)t^2\).
+
+\section{A common partition for two spectral counts}\label{spectral}
+We allow a section with one angular interval for each \(1<\rho<2\), of width \(0<w(\rho)\le w_{\max}<2\pi\) and real center \(m_c(\rho)\). Both functions extend continuously on each of finitely many radial pieces, using one-sided values. Join across a discontinuity through the interior of the common angular set, requiring an open connected section. Let \(\mu\) be the width distribution under \(\rho\dd\rho/A\), where \(A=\int_1^2\rho\dd\rho=3/2\). Put
+\[
+ E_q(t)=\lim_{H\to\infty}\inf_X H^{-1}\int\cost_{qw}f\dd\mu(w).
+\]
+All widths share the same path. For fixed path the integral is affine in \(t\). Its infimum is concave in \(t\), a property preserved by the limit. The cut proof gives existence and error at most \(2q\int w\dd\mu/H\). The finite-time minimum is attained by compactness with \(X(0)=0\) and depends continuously on \(q\) by \eqref{hinge}. We have \(E_q=0\) for \(qw_{\max}\le1\) by straight motion and \(0\le E_q\le Cq\) everywhere.
+
+\begin{prop}[Spectral realization]\label{spect}
+For each fixed \(a,t\) in the stated ranges,
+\begin{equation}\label{specteq}
+ \inf_\theta\liminf_{T\to\infty}\big[Z(T)+t a^4 Z(aT)\big]
+   =\kk\int_0^\infty E_q(t)q^{-3}\dd q .
+\end{equation}
+There is a tube on which the bracketed expression converges to the right side along a sequence \(T_j\to\infty\). For \(w=1\) the right side equals \(S_a(t)\).
+\end{prop}
+\begin{proof}
+We first justify the comparison on bounded ranges of the scaled axial variable.
+Fix \(0<\alpha<\beta\). On both ends, in \(\alpha T\le x\le\beta T\) take blocks of length \(\pi H/T\), the same for both frequencies. At \(x_i=z_iT\) put
+\[
+ u=T(x-x_i)/\pi,\qquad X_i(u)=\frac{\theta(x)-\theta(x_i)}{\pi z_i},\qquad
+ q_i=1/(\pi z_i).
+\]
+Here \(\theta(x)\) means the corresponding outward parametrization. The Lipschitz bound is \(1+O_{\alpha,H}(T^{-2})\). Division by this bound changes the normalized paths uniformly by \(o(1)\) for fixed \(H,\alpha,\beta\).
+
+Cut first at radial breakpoints and subdivide further. Use a common angular grid of step \(\eta=2\pi/m\) and arbitrary offset. On each radial bin take a representative center and use the infimum of the width minus \(\eta+2\osc m_c\), truncated at zero, for an inner rotating band. Use the supremum plus the same allowance for the outer band, taking meshes fine enough to keep it below \(2\pi\). For each angular cell keep the connected time intervals on which its midpoint belongs to the corresponding rotating band. The product of each such axial interval with its transverse bin is a box.
+
+Inner boxes with Dirichlet conditions yield a lower count by zero extension. For the upper count first extend a tube function transversally by zero, then restrict to the outer boxes with free transverse faces. These restrictions preserve the total norm and energy. At every interior axial endpoint the transverse bin intersects the true open section in area zero. The \(L^2\) slice there vanishes, even at isolated tangencies. This holds first for compactly supported smooth functions and passes to the closure by the continuous \(L^2\) slice trace on a fixed cylinder. Thus only the two actual block ends can have free axial conditions. This argument also works for countably many components by additivity of the integrals.
+
+At frequency \(bT\), \(b=1,a\), per transverse bin there are at most \(bH+2\) contributing axial modes summed over all components. Indeed a component of normalized duration \(\ell\) has Dirichlet energies \(T^2 j^2/\ell^2\), and the free block ends cost at most two extra modes by interlacing. The ordinary planar Weyl law on a fixed annular bin of area \(A_{\rm bin}\), with either boundary condition, gives
+\[
+ N_{\rm bin}(<b^2T^2 v)=A_{\rm bin}b^2T^2 v/(4\pi)+o(T^2),\qquad 0\le v\le1 .
+\]
+Uniformity follows by a fixed finite grid in \(v\) and monotonicity. Rotation of a bin does not affect its spectrum.
+
+Average the common angular offset over a mesh period. The sum of midpoint contributions times \(\eta\) becomes an angular integral. Unfolding it onto the real lift gives the wall integral with Jacobian \(\pi z_i\). Each connected visit stays on a single lift because the outer width is less than \(2\pi\). In the combination \(T^{-4}[N(<T^2)+tN(<a^2T^2)]\) the transverse second count supplies \(a^2\). Hence the block contribution before division by \(T^4\), apart from the two block ends, has leading expression
+\begin{equation}\label{block}
+ \frac{T^2 A}{4\pi}\,\pi z_i\int\cost_{q_iw} f\dd\mu(w).
+\end{equation}
+More precisely take \(T\to\infty\) at fixed grids and fixed \(H\), then refine the transverse grids. The inner and outer expressions converge to the same one by uniform continuity from \eqref{hinge} on the compact family of normalized paths. For a negative multiplier the bounds for the second count are reversed before this comparison. In particular, if \(N_b^-\) and \(N_b^+\) are the lower and upper counts on a bounded block, the lower expression is \(N_1^-+tN_a^+\). Both grids approach the same path integral, with the two frequencies tested on the same path. The total normalized end error is \(O_{\alpha,\beta}(1/H)\), since each bin contributes at most two extra planar counts per block. Incomplete blocks are bounded by the containing annular cylinder. The block density on both ends is \(2T^2\dd z/(\pi H)\), so \eqref{block} gives \(Az\dd z/(2\pi)\) times cost per unit time. Finally \(z|\dd z|=q^{-3}|\dd q|/\pi^2\), giving \(\kk\).
+
+\paragraph{Exterior cancellation for a negative coefficient.}
+For \(t\ge0\) the lower bound needs only the interior Dirichlet boxes. For \(t<0,\ a<1\), add to the first lower bound the Dirichlet exterior \(|s|>\beta T\). For the second count choose real smooth inner and outer cutoffs with sum of squares one, transitioning on \(\beta T<|s|<\beta T+1\), with bounded derivatives. Multiplication maps isometrically to the sum of the two Dirichlet domains, and expansion of the form adds at most \(C\|u\|^2\). The min--max principle bounds the second count above by the sum of the two counts at \(a^2T^2+C\). Write \(N_{\rm ext}^D(e)\) for the count below energy \(e\) on that same Dirichlet exterior. The two exterior terms together give the lower-bound contribution
+\[
+ N_{\rm ext}^D(T^2)-|t|N_{\rm ext}^D(a^2T^2+C)
+ \ge (1-|t|)N_{\rm ext}^D(T^2)\ge0
+\]
+once \((1-a^2)T^2>C\). The Dirichlet exterior has compact form embedding by zero extension into the admissible tube. We have fixed \(a<1\) here, so no uniform cutoff threshold as \(a\uparrow1\) is needed. The inner boxes for this upper count use the outer transverse approximation. The shift \(O(T^{-2})\) in \(b^2\) vanishes at fixed mesh and \(H\), by continuity of the positive parts. The central interval and unit collars cost \(O(\alpha)+o(1)\) after normalization by cylinder comparison. If \(a=1\) simply combine the coefficients. Thus no finiteness claim about a free exterior is needed. Replace the block costs by their finite-time minima and use Riemann sums. Send \(H\to\infty\) before \(\alpha\downarrow0,\ \beta\to\infty\). This proves the lower bound for each tube.
+
+\paragraph{Realizing the lower bound.}
+Choose a fixed large \(\beta\) with \(\beta>w_{\max}/\pi\) and \(2w_{\max}/\beta<\pi/2\). Let \(\alpha_j\downarrow0\). On both ends use disjoint stages \([\alpha_j T_j,\beta T_j]\). In each stage insert blocks of length \(\pi H_j/T_j\), each followed by a full positive connector of length \(L_j/T_j\), where \(\alpha_j L_j>4\pi+2\). Use positive rotation on the leftover pieces and between stages. For each \(j\), choose \(L_j\) first and \(H_j\) next so that end and connector errors vanish along the stages. The connector comparison by the full cylinder costs \(O_\beta((1+L_j)/H_j)\). Finally choose \(T_j\) sufficiently large, also imposing
+\begin{equation}\label{size}
+ (\pi H_j+L_j)/T_j<1/(jT_{j-1})\qquad(j\ge2).
+\end{equation}
+Approximate a common finite-time minimizing path in each block by a unit-speed polygon. Run it in the clock \((x^2-x_i^2)/(2\pi z_i)=u+o(1)\), extending the excess time by straight motion. Multiply its displacement by \(\pi z_i\). This enforces the prescribed speed exactly. For fixed stage parameters, meshes, polygon approximations and then \(T_j\) can make all comparison, clock and Riemann errors less than \(1/j\). The inner omitted region costs \(O(\alpha_j)+o(1)\).
+
+On a line parallel to the axis beyond \(\beta T_j\), a visit can meet at most one future active block, since each full connector rotates through more than a turn. The positive pieces on the two sides have combined length at most \(2w_{\max}/(\beta T_j)\), and the active piece has length at most \(1/(jT_j)\) by \eqref{size}. Thus even with a free initial end the first energy of such an interval of length \(\ell\) is at least \(\pi^2/(4\ell^2)>T_j^2\) for large \(j\). Indeed \(T_j\ell\le 2w_{\max}/\beta+1/j<\pi/2\) eventually, with a uniform strict margin for large \(j\). Integrate the one-dimensional inequality, first for smooth compactly supported tube functions and then by closure. The min--max upper comparison needs this inequality only on restrictions of the original form domain. Free cutting at the two exterior boundaries and comparison on the finite cylinder now imply finite spectral rank in every bounded energy range. Both counts are therefore controlled by the two interior brackets on the constructed tube. This proves attainment.
+
+The same construction implements any piecewise continuous list of periodic trials on compact scale ranges. Run complete periods, filling the unused length by straight motion. On each fixed truncation the periods are bounded. The cut estimate, applied to repetitions of the string, bounds its cost per unit time error by \(O_{\alpha,\beta}(1/H_j)\). Any finite set of frequencies can be realized simultaneously. For a minimizing list in Lemma~\ref{list}, the prices are piecewise rational on each compact interval away from zero, so a piecewise continuous choice exists, breaking identical ties by order. For \(w=1\) apply Lemma~\ref{local}.
+\end{proof}
+
+\section{Rigidity and its optimal order}\label{rigid}
+\begin{proof}[Proof of Theorem~\ref{main}, minimum and stability]
+At \(t=0\) Proposition~\ref{spect} gives \(P=\kk I\) with attainment. The list in the third cell gives positivity. Straight motion has asymptotic cost \(\kk\wk\), by the block calculation with the limiting path \(X(u)=u\) and the exterior estimate for one-way rotation. Equation~\eqref{diff} gives strict improvement in the second cell.
+
+Fix \(a\). Use \eqref{specteq} and \eqref{support} at both signs of \(t\), first letting \(j\to\infty\). For each signed weighted deviation the upper limit is bounded by \(C|t|+\xi/|t|\). Take \(|t|=\sqrt{\xi}\) for \(0<\xi\le\tau^2\), and then \(|t|\downarrow0\) if \(\xi=0\). Both \(a^4Z(aT_j)\) and \(a^4L(a)\) are nondecreasing in \(a\). The latter is continuous including at zero after extension by zero, since \(a^2Q_{ar}^F(a\ds)\) is continuous, nondecreasing and bounded by \(2r/3\) by the first moment. Bracket by a finite mesh, using zero as left endpoint, and refine after the upper limit. This proves \eqref{rig} without a uniform-in-\(a\) exterior localization error.
+\end{proof}
+
+\subsection{What an optimizing tube must do geometrically}\label{reversal}
+This subsection uses just the cuts, periodic trials and hinge identity of Section~\ref{walls} and the box comparisons and construction of Section~\ref{spectral}. In particular the strict separation below does not use the return-tree inequality or any computer calculation.
+
+Write \(\theta_\nu(x)=\theta(\nu x)\) for \(\nu=\pm1\). For \(x\ge2\) measure a two-sided angular excursion by
+\begin{align*}
+ D_{\nu,\sigma}^\pm(x)&=\max_{0\le h\le 2/x}
+ \sigma[\theta_\nu(x)-\theta_\nu(x\pm h)],\\
+ d_\nu(x)&=\min\{1/2,\ \max_{\sigma=\pm1}\min(D_{\nu,\sigma}^-(x),D_{\nu,\sigma}^+(x))\}.
+\end{align*}
+
+Set \(d_\nu(x)=0\) for \(x<2\). This measures peaks and troughs of the real angle on the scale \(1/x\). If the angle differs from an eventually monotone function by a term with a finite limit on each end, then \(d_\nu(x)\to0\), regardless of the regularity of the comparison function.
+
+Define
+\begin{align*}
+ G(r)&=r\inf_{\ell\ge r}F(\ell)/\ell,\qquad
+ P_{\rm mon}=\kk\int_1^\infty G(r)\frac{\dd r}{r^3},\\
+ \mathcal R_\theta(T)&=\frac{\kk}{2P_{\rm mon}}\sum_{\nu=\pm1}
+ \int_1^\infty 2d_\nu(T/(\pi r))G(r)\frac{\dd r}{r^3}.
+\end{align*}
+
+In particular \(0\le\mathcal R_\theta(T)\le1\).
+
+\begin{prop}[A threshold for vanishing excursions]\label{reference}
+For every admissible unit-width tube,
+\begin{equation}\label{revbound}
+ \liminf_{T\to\infty}\{Z(T)+P_{\rm mon}\mathcal R_\theta(T)\}\ge P_{\rm mon}.
+\end{equation}
+The least subsequential count in the subclass \(d_\nu(x)\to0\) on both ends is precisely \(P_{\rm mon}\), attained by a single tube. Moreover
+\[
+ P_{\rm mon}-P\ge\kk/4000,\qquad
+ P_{\rm mon}>.996671 B_*,\qquad P<.991972 B_* .
+\]
+Only the last two estimates use the rational calculation below.
+\end{prop}
+\begin{proof}
+Put \(m(s)=\inf_{\ell\ge s}F(\ell)/\ell\). On \(n\le r<n+1=b_1\), \(n\ge1\), set \(c_n=n(n+1)(2n+1)/6\) and \(h=F(b_1)/b_1\). Differentiating \(n/x-c_n/x^3\) shows that \(F(x)/x\) has no interior minimum between integers. Its integer values increase. Hence \(G(r)=\min\{F(r),hr\}\) there and \(G(r)=0\) for \(r\le1\). Both \(G,m\) are continuous on \((0,\infty)\).
+
+Use the actual path on an interior block of Section~\ref{spectral}, before dividing by its Lipschitz bound \(1+\eta_T\), where \(\eta_T\ge0\) tends uniformly to zero at fixed \(\alpha,\beta,H\). Put \(r=q_i=T/(\pi x_i)\) and \(s=r/(1+\eta_T)\). Visits of duration \(\ell\ge s\) pay at least \(m(s)\ell\). Visits touching a time endpoint pay at least \(m(s)\ell-1\) since \(m(s)\le2/3\) and \(F(\ell)\ge2\ell/3-1\) by integral comparison.
+
+Every shorter complete visit has both endpoints on the same wall, since a crossing would require time at least \(s\). For a physical point \(x=x_i+\pi u/T\) inside it, both endpoints are within \(\pi s/T\le 1/x_i\le2/x\) of \(x\) for large \(T\). The angular distance to this wall is at most \((1+\eta_T)\ell/(2r)<1/2\), using the closer endpoint. Thus at time \(u\) the lower walls of all such lower-wall visits lie in an interval of length \(rd_\nu(x)\) below \(X_i(u)\). For upper-wall visits the same estimate holds above it, translating the wall variable by \(r\). By Fubini the total first moment lost to short complete visits is at most \(2r\int_0^H d_\nu(x_i+\pi u/T)\dd u\). We obtain
+\[
+ H^{-1}\cost_r F\ \ge\
+ r m(s)\left(1-\frac2H\int_0^H d_\nu(x_i+\pi u/T)\dd u\right)-2r/H.
+\]
+Use only the inner Dirichlet boxes in \eqref{block} with \(t=0\). Keep the integral of \(d_\nu\) on each block, replacing the continuous weights by their pointwise values there at uniform cost \(o(1)\) on the fixed truncation. This step does not sample \(d_\nu\) at mesh points. The change of variable \(r=T/(\pi x)\) gives the weight \(\kk G(r)r^{-3}/2\) per end. Take the spectral limit at fixed grids and \(H\), refine the grids and then let \(H\) grow. The omitted integrals are uniformly small as \(\alpha\downarrow0,\ \beta\to\infty\) since \(0\le G(r)\le2r/3\) and \(G=0\) below one. This proves \eqref{revbound}. Dominated convergence applies when \(d_\nu\to0\).
+
+For sharpness choose \(v(r)=1\) when \(G(r)=F(r)\), and \(v(r)=r/b_1\) otherwise. Then \(1/2\le v\le1\) and \(vF(r/v)=G(r)\). Take disjoint stages \([\alpha_jT_j,10T_j]\) tending to infinity with \(\alpha_j\downarrow0\). Define an increasing comparison angle \(Y\) on each end by \(Y'(x)=xv(T_j/(\pi x))\) on the stages and \(Y'(x)=x\) elsewhere. Match its increments on \([k^{1/3},(k+1)^{1/3}]\), \(k\ge1\), using first speed \(+x\), then \(-x\), choosing the switch by integration. The exact-speed angle agrees at the mesh endpoints and differs uniformly by \(O(1/x)\) inside. Thus \(d_\nu\to0\). Beyond \(10T_j\) any axial visit has angle span at most one, hence \(Y\)-increment at most \(1+o(1)\) and length at most \((2+o(1))/(10T_j)\). As in Section~\ref{spectral} this both proves compactness and removes the exterior count. On any fixed truncation \([\alpha T_j,10T_j]\) the normalized paths converge uniformly at fixed \(H\) to the corresponding linear paths of slope \(v(q_i)\), except on blocks meeting one of finitely many switch radii. This follows by piecewise smoothness on the fixed range and the uniform angular approximation. Both box comparisons now apply. The straight path of slope \(v\) has mean \(vF(r/v)\) by direct integration of the crossings, with end error \(O(r/H)\). Sending \(\alpha\) to zero gives \(Z(T_j)\to P_{\rm mon}\).
+
+To separate the two optima, wherever \(G(r)=hr<F(r)\) take the periodic trial \(d=b_1-r\), straight elsewhere. The saving relative to \(hr\) is \(F(b_1)d^2/[b_1(2r+d)]\). On \(8/5<r<2\) this choice applies, as follows by checking \(1-r^{-2}-3r/8\) at the endpoints and using concavity. Hence by the trial realization,
+\[
+ \frac{P_{\rm mon}-P}{\kk}\ \ge\
+ \int_{8/5}^2 \frac{3(2-r)^2}{8(2+r)r^3}\dd r
+ \ \ge\ \frac3{256}\int_{8/5}^2(2-r)^2\dd r=\frac1{4000}.
+\]
+
+\paragraph{Sharper numerical separation.}
+In units of \(\kk\), the reference optimum is
+\[
+ P_{\rm mon}/\kk=\wk-\sum_{n\ge1}\int_n^{n+1}(F(x)-hx)_+x^{-3}\dd x ,
+\]
+where \(h\) depends on \(n\) as above.
+
+For a quantitative lower bound, \(n x^2-c_n-hx^3\) is positive from its first root in \((n,b_1)\) to \(b_1\), as seen from its derivative and the endpoint signs. The primitive on that range is
+\[
+ -n/(2x^2)+c_n/(4x^4)+h/x .
+\]
+For \(n\le8192\), bisect 44 times and upper bound each integral by endpoint arithmetic, rounding upwards to multiples of \(10^{-18}\). The tail is at most \(1/(3\cdot8193^2)\) since \(F(x)\le2x/3\) by the integral comparison and \(x(2/3-h)\le2/3\).
+
+For the upper bound take \(d=b_1-x\) on \([A_n,b_1]\), straight elsewhere, with \(100(A_n-n)\) equal successively to
+\[
+ 38,34,32,31,30,29,29,28,28,28,28,\underbrace{27,\ldots,27}_{9}.
+\]
+The primitive of the saving relative to straight motion, including \(x^{-3}\), is
+\[
+ -\frac{n}{2x^2}+\frac{c_n}{4x^4}
+ +F(b_1)\left(-\frac1{2x^2}+\frac4{b_1x}+
+               \frac4{b_1^2}\log\frac{x}{x+b_1}\right).
+\]
+Bound the log increment from below by \(2\sum_{j=1,3,\ldots,23} z^j/j\) with \(z=(b_1-A_n)/(b_1+3A_n)\). The bounds in \texttt{reference.py} divide by \(\wk\) using Machin's identity for \(\pi\) and alternating arctangent sums. The resulting lower and upper ratios, rounded out to eight places, are .99667114 and .99197159. The second number bounds the explicit trial from above. The optimum may be smaller.
+
+For a cross-check, set \(z=b_1/x-1,\ e=1/(2b_1),\ c=(2n+1)/(6b_1)\). The reference saving has density \(n(ez-3cz^2-cz^3)_+/b_1^2\) in \(z\). Dropping the cubic term and integrating the positive part bounds the cell by \(n/[12b_1^3(2n+1)^2]\le 1/(48n^4)\). The second calculation in \texttt{band2.py} integrates to the positive root of \(cz(3+z)=e\) for \(n\le512\), bounding the remaining sum by \(1/(144\cdot512^3)\).
+\end{proof}
+
+\begin{cor}[Many disjoint excursions]\label{many}
+If \(\limsup_j Z(T_j)\le .991972 B_*\), then for all sufficiently large \(j\) there are at least \(cT_j^2\) disjoint intervals on the two ends combined, each of length at most \(C/T_j\), in which some angle exceeds both an earlier and a later angle by at least .001 radians, or satisfies the reflected condition. Here \(c,C>0\) are absolute.
+\end{cor}
+\begin{proof}
+By \eqref{revbound}, \(\liminf_j\mathcal R_\theta(T_j)\ge1-.991972/.996671>.0047\). Under the probability measure \(\kk G(r)\dd r/(2P_{\rm mon}r^3)\) on the two copies of \([1,\infty)\), the mass with \(d_\nu\ge.001\) therefore eventually exceeds \((.0047-.002)/.998>.0027\). Choose a fixed \(R\) making the tail mass beyond \(R\) smaller than .001. On \([1,R]\) the density in \(x=T_j/(\pi r)\) is at most \(C_R/T_j\). Thus the eligible centers have total length at least \(c_R T_j\). A maximal family of centers on each end at pairwise distances greater than \(4\pi R/T_j\) covers that set upon taking this distance as radius. The intervals of radii \(2/x\) about the selected centers are disjoint, proving the claim.
+\end{proof}
+
+\paragraph{Regularity of the speed constraint.}
+The lower bounds, including \eqref{revbound}, also apply with \(|\theta_\nu'(x)|\le x\) on the tails, since the block comparison needs only this upper bound. In fact the support values in Proposition~\ref{spect} remain unchanged even if we require smooth angles under this weaker constraint. To see this, use the polygonal constructions in the clock \(w=x^2/2\). The changes of slope between \(+1\) and \(-1\) are locally finite. Choose disjoint symmetric intervals about these changes with summable lengths in the clock. On each, interpolate the slopes by a smooth odd function bounded in modulus by one, constant near both ends. The integral across the interval is unchanged. Smooth the bounded central part separately. The angular error tends to zero uniformly in the tails. For fixed truncation and fixed block length this preserves the box estimates by \eqref{hinge}. Even on the long construction blocks one may first subdivide at a fixed length, paying the cut error, then send that length to infinity. Exterior line visits for the modified angle are contained in those for the original with both angular edges enlarged by the supremum of the tail error. The enlarged widths stay below \(2\pi\), and the strict connector and exterior inequalities persist. The same argument applies to the comparison construction in Proposition~\ref{reference}. Smoothness together with the original exact speed would instead force a fixed direction on each end by continuity.
+
+\subsection{One-sided optimal constants}
+Fix \(a\). For \(\sigma=\pm1\) denote by \(D_\sigma(\xi)\) the supremum over all tubes and sequences satisfying the hypothesis of \eqref{rig} of
+\(\limsup_j \sigma a^4[L(a)-Z(aT_j)]\).
+For each interior minimum tie \(y_*\) in \eqref{table} use all active indices \(i\), including straight motion if active. Let \(b_i\) be the \(y\)-derivative of its unperturbed entry and put
+\[
+ v_i=r a^2[Q_{ar}^F(ad_i)-B_0(ar)],\qquad r=n-y_*,
+\]
+where the straight index has delay zero. For \(x<0\) let \(k(x)\) index the largest \(b_i\), and for \(x>0\) the smallest. Define
+\begin{equation}\label{const}
+ C_\sigma(a)=\kk\sum_{n,y_*}(n-y_*)^{-4}
+ \int_\R\left[b_{k(x)}x+\sigma v_{k(x)}
+      -\min_i(b_ix+\sigma v_i)\right]\dd x .
+\end{equation}
+\begin{thm}\label{sharp}
+The series converges and
+\[
+ D_\sigma(\xi)=2\sqrt{C_\sigma(a)\xi}+o(\sqrt{\xi})\qquad(\xi\downarrow0).
+\]
+Both coefficients are positive on \(\mathcal B\).
+\end{thm}
+\begin{proof}
+The function \(h_\sigma(u)=P+\sigma u a^4L(a)-S_a(\sigma u)\) is convex for \(0\le u\le\tau\). We first show
+\(h_\sigma(u)=C_\sigma(a)u^2+o(u^2)\).
+In a fixed cell there is no change of minimizer on compact sets away from ties for small \(u\). At \(y\to0\), straight motion and \(U_0\) coalesce, but \eqref{diff} gives a gap at least \(y/160\) with perturbation at most \(3uy\), and other entries are strictly higher at the endpoint. At \(y\to1\), straight motion wins strictly by the integer case of Lemma~\ref{list}. There is no endpoint contribution.
+
+By the derivative bounds of Lemma~\ref{tie}, the active slopes at an interior tie are distinct. Switching is confined to \(|y-y_*|=O_n(u)\). Substitution \(y=y_*+ux\) and first-order expansion give \eqref{const}. The perturbation entries need only be continuous, even when the second frequency lies on an integer break. The integrand vanishes for sufficiently large \(|x|\). After division by \(u^2\), \eqref{ties} bounds each cell contribution by \(Cn^{-3/2}(1+\log n)\), giving dominated convergence and tail \(O(N^{-1/2}\log(2N))\).
+
+For any \(u>0\) in range the upper bound is \((\xi+h_\sigma(u))/u\). For \(C_\sigma>0\) take \(u=\sqrt{\xi/C_\sigma}\). If \(C_\sigma=0\) take \(u=A\sqrt{\xi}\) and then \(A\to\infty\), using the minimizing sequence for the lower bound zero.
+For positive \(C_\sigma\), realize a minimizing selection at \(\sigma u\) by Proposition~\ref{spect}, with limits \(p_u,q_u\) for \(Z(T_j),a^4Z(aT_j)\). Then \(v_u=\sigma(a^4L(a)-q_u)\) is a subgradient of \(h_\sigma\) at \(u\) and \(p_u-P=uv_u-h_\sigma(u)\). Chords to \((1\pm\eta)u\), followed by \(\eta\downarrow0\), give \(v_u=2C_\sigma u+o(u)\) and \(p_u-P=C_\sigma u^2+o(u^2)\). Taking \(u=(1-\eta)\sqrt{\xi/C_\sigma}\), first sending \(\xi\downarrow0\) and then \(\eta\downarrow0\), proves the matching lower bound.
+
+In the third cell the tie \(y_*=(16-\sqrt{130})/7\in(.656,.658)\) is transverse since
+\[
+ F(3-y)-Q_{3-y}^F(y)=\frac{y(18-32y+7y^2)}{3(6-y)(3-y)^2}.
+\]
+For \(a\in\mathcal B\) the second cost of the positive delay minus that of the straight path there is
+\[
+ G(y,a)=\frac{3-3y/2}{3-y/2}(1-1/(9a^2))-1+\frac1{a^2(3-y)^2}>.026.
+\]
+Indeed the coefficient of \(1/a^2\) is positive. At \(a=.6\) use .658 in the first term and .656 in the last. Each sign in \eqref{const} thus has a positive triangular contribution of area \((ra^2G)^2/(2|b_1-b_2|)\) before the outside factor. This proves the optimal exponent asserted in Theorem~\ref{main}.
+\end{proof}
+
+\subsection{The shape of a lower-frequency band}\label{numbers}
+The minimum on \(\mathcal B\) occurs at the left endpoint, but the maximum is interior. To prove this without differentiating a choice of minimizer, put \(p=a^2,\ p_0=1/4\), and write
+\begin{equation}\label{psplit}
+ p^2[L(\sqrt p)/\kk-\wk]=D(p)+E(p)
+ =\int_1^\infty p[Q_{ar}^F(a\ds)-F(ar)]r^{-3}\dd r,
+\end{equation}
+where \(D\) integrates up to \(10\), and \(E\) is the rest. Here \(D\) is unrelated to the section or the parameters in Table~\ref{rows}.
+
+\paragraph{Control of the entire tail.}
+For \(x>0,\ 0\le d\le2x\), \eqref{affine} and the estimates following \eqref{primitive} imply
+\[
+ -1/(3x)\le Q_x^F(d)-F(x)\le25/(48x).
+\]
+Thus \(-\sqrt p/9000\le E(p)\le25\sqrt p/144000\). We need the further bound
+\begin{equation}\label{taildiff}
+ |E(p)-E(q)|\le |p-q|/200 .
+\end{equation}
+Indeed \(pF(\sqrt p\,x)=\sum_{j\ge1}(p-j^2/x^2)_+\) has right derivative \(\lfloor\sqrt p\,x\rfloor\) for \(x>0\). The averaging measure in \eqref{Q} has mass one and first moment \(r\). Apply this measure with \(d=\ds(r)\) to the increment in \(p\), then subtract the increment at \(r\). The linear part \(\sqrt p\,x\) of the derivative cancels. The difference of the fractional parts, one averaged and one at \(r\), has absolute value at most one. Integrating first in the frequency variable and then in \(r\) proves \eqref{taildiff}, including at mode entries.
+
+\paragraph{Only four knots.}
+For \(2\le n\le10\) write \(x_n=n-y_n\), where \(y_n\) is the unique zero of \(P_n\) in \((0,1)\). By \eqref{diff} only \(x_n<r<n\) contributes in that cell up to null sets, with delay \(n-r\). Put
+\[
+ A_n=n^{-2}\int_1^{n/x_n}\frac{u(3-u)}{1+u}\dd u,\qquad
+ H_j(p,t)=(p-j^2/t^2)_+.
+\]
+Substitution \(u=n/r\) for the delayed term and \(u=1/r\) for the straight term gives
+\begin{equation}\label{quadratics}
+ D(p)=\sum_{n=2}^{10}\sum_{j=1}^n
+ \left\{A_n H_j(p,n)-\frac{H_j(p,n)^2-H_j(p,x_n)^2}{4j^2}\right\}.
+\end{equation}
+The subtracted function is convex, since its derivative first vanishes, then increases and finally stays constant. The other term is affine between successive entries \(p=j^2/n^2\). With the two endpoints included, the only knots needed are
+\[
+ 1/4,\quad25/81,\quad16/49,\quad9/25 .
+\]
+At the last three, respectively, lower bounds for the secants \((D(p)-D(p_0))/(p-p_0)\), rounded down to millionths, are
+\(.097717,\ .091623,\ .080976\).
+Consequently \(D(p)-D(p_0)\ge .08(p-p_0)\) on the whole band by concavity on each subinterval. We also have
+\[
+ .02217\wk<L(1/2)/\kk-\wk<.012 .
+\]
+Combining this with \eqref{taildiff} gives
+\[
+ p^2\frac{L(\sqrt p)-L(1/2)}{\kk}\ge
+ \big[.08-.005-.012(p+p_0)\big](p-p_0)\ge \tfrac12 p^2(p-p_0).
+\]
+For \(p=9/25,\ q=(299/500)^2\), the same tail bound gives
+\begin{align*}
+ \frac{L(\sqrt q)-L(\sqrt p)}{\kk}
+ &\ge \frac{D(q)}{q^2}-\frac{D(p)}{p^2}-\frac{p-q}{200q^2}
+       -\frac1{15000}\left(\frac1{q^2}-\frac1{p^2}\right)
+ >.000024 .
+\end{align*}
+The last comparison uses \(E(p)\ge-1/15000\). Continuity now puts every maximizing frequency in the interior. We do not claim uniqueness.
+
+\paragraph{Enclosures for the comparisons.}
+In \texttt{band2.py} the positive square root in the quadratic formula for \(y_n\) is bracketed by integer square root after scaling by \(10^{14}\). For \(z=n/x_n-1\), integrate \(1-t^2/(2+t)\) from 0 to \(z\). Thus \(n^2 A_n\) lies between
+\[
+ z-\sum_{i=0}^m\frac{(-1)^iz^{i+3}}{2^{i+1}(i+3)},\qquad m=22,\ 23,
+\]
+using \(0\le z\le1\). Use the larger endpoint of the \(x_n\) bracket for a lower bound on \(A_n\), the smaller for an upper bound on the subtracted term, and conversely for the opposite bounds. For \(\pi\) use \(4(\arctan(1/2)+\arctan(1/3))\) and alternating sums. The lower bound for the interior advantage rounds down to .0000241 in units of \(\kk\).
+
+For the three individual values in Section~1 apply the same formulas at \(a=1,1/2,3/5\), with \(E(1)\le0\) by minimality. For the upper bound on \(P\) retain the stronger explicit trial estimate from Proposition~\ref{reference}. A second evaluation in \texttt{profiles.py} uses 50 bisections of the original cost difference and a primitive \(4u-u^2/2-4\log(1+u)\). At either endpoint \(x\) of the resulting radius bracket, the log increment satisfies
+\[
+ \log\frac{n+x}{2x}=2\sum_{j=1,3,\ldots,23}\frac{w^j}{j}+\mathcal R,\qquad
+ w=\frac{n-x}{n+3x},\qquad 0\le\mathcal R\le\frac{2w^{25}}{25(1-w^2)} .
+\]
+The two evaluations share Lemma~\ref{list} and the analytic tail estimates. This completes Theorem~\ref{main}.
+
+\section{Changing the angular width}\label{var}
+The distribution \(\mu\) in Proposition~\ref{spect} is unchanged by radial drift of the center. For constant width \(w_0\), substitution \(q\mapsto qw_0\) multiplies the support values and the limiting profile by \(w_0^2\).
+
+We will also need continuity in width. For \(R>s\) the difference of the two hinges in \eqref{hinge} is nonnegative and nonincreasing in \(v\), with value \(H(R-s)\) at zero. Indeed for each starting time the oscillation increases with the window, and the integration interval shrinks. Integration by parts against \(f''\), using \(|f'|\le3\), gives
+\begin{equation}\label{lip}
+ |\cost_R f-\cost_s f|\le 3H(R-s).
+\end{equation}
+For instance if \(|w-1|\le\eps<1/2\), both cell minima vanish for \(q<2/3\) and the remaining integrated error is \(O(\eps)\). The same two-sign argument gives an \(O(\sqrt{\xi+\eps})\) bound relative to \(L\) for excess \(\xi\) over the new minimum, when the sum is sufficiently small.
+
+\subsection{A constraint imposed by the wider layer}
+Write \(V_s=\cost_s f/H\) and, for \(H>1\),
+\(I_1=\int_0^{H-1}(1-\osc_{[t',t'+1]}X)\dd t'\).
+\begin{lem}\label{wide}
+For \(R\ge1,\ s>0,\ H>1+\max(R,s)\) there is an absolute constant \(C\) such that
+\begin{equation}\label{wideineq}
+ |V_s-f(s)|\le C(I_1+1+s)/H,\qquad
+ V_R-B(R)\ge .09 I_1/H-1/R-CR/H .
+\end{equation}
+\end{lem}
+\begin{proof}
+Work with generic unit-speed polygons without the short-excursion reduction. Let \(D_x(t')=x-\osc_{[t',t'+x]}X\). For \(1\le x\le H\),
+\begin{equation}\label{windows}
+ \int_0^{H-x}\min(1,D_x(t'))\dd t'\le24x I_1 .
+\end{equation}
+Cover a window by unit windows at half-unit steps, adding a right-aligned window if needed. There are at most \(3x\) windows. If one deficit is at least \(1/8\), eight times the sum controls the truncated deficit. Otherwise each endpoint displacement has magnitude at least \(1-2D_1>3/4\), by considering the times of the minimum and maximum. Consecutive displacements differ by at most one, so their signs agree. In this direction time minus displacement is a nonnegative additive interval function. The whole deficit is at most twice the sum of the unit deficits. Integrate in the starting time to obtain \eqref{windows}.
+
+For \(s\ge1\), the mass, first moment and \eqref{hinge} give \(\cost_s(1-\ell)_+=1+I_1\). We also have
+\begin{align}
+ \cost_s\min(1,(\ell-s)_+)&\le24s I_1+s,\label{long}\\
+ \cost_s\one_{\ell<s}&\le2s+1+24(s+1) I_1.\label{short}
+\end{align}
+Subtract the hinges at \(s,s+1\) and use increasing oscillation for \eqref{long}, allowing the last unit of starting times. For \eqref{short} change width to \(w'=2s+1\). The two hinges as functions of \(v\) differ by an affine function on \((0,s)\) since the oscillation there is at most \(v\). Their second derivatives give identical measures of durations on this interval. Bound the short mass by
+\(\cost_{w'}[1-\min(1,(\ell-s)_+)]\). This equals \(2s+1+\int D_{s+1}-\int D_s\) with natural time ranges. The difference is bounded above by \(\int\min(1,D_{s+1})\), since \(D_{s+1}-D_s\le1\).
+
+Let \(\psi(x)=\int_0^x(1-u)_+\dd u\). For \(0<b\le1\) set \(K_b(x)=J_0(b\min(x,s))\), also allowing no truncation. We claim
+\[
+ |K_b|\le\psi,\quad |\nabla K_b|\le4\nabla\psi,\qquad
+ J_0\ge.1\psi,\quad \nabla J_0\ge.1\nabla\psi ,
+\]
+where \(\nabla\) denotes the fork difference in \eqref{identity}. The value bounds follow from Section~\ref{weights}. For lengths \(x\le y\) with \(x+y\le1\), the differences for \(\psi,K_b,J_0\) are \(xy,2b^2xy/3,2xy/3\). If \(x+y\ge1,\ x<1/2\), then \(x/4\le\nabla\psi\le x\), \(|\nabla K_b|\le x\), and \(\nabla J_0\ge x/6\) by \(J'_0\le1/6\) above \(1/2\). Otherwise \(1/4\le\nabla\psi\le1/2\), \(|\nabla K_b|\le9/16\) and \(\nabla J_0\ge.30-3/16\).
+
+Integrate along the branches as in \eqref{identity}. Every complete visit shorter than \(s\) is a return, and the truncated derivative vanishes on longer durations. Thus
+\[
+ |\cost_s[b g_0(b\ell)\one_{\ell<s}]|\le4(1+I_1)+s ,
+\]
+including an allowance for the time endpoints. On \(\ell\ge s\) use \(b|g_0(b\ell)-g_0(bs)|\le C\min(1,\ell-s)/s\), by the derivative and size bounds. Equations~\eqref{long}--\eqref{short} and \(|b g_0(bs)|\le1/(6s)\) now bound \(|\cost_s[b g_0(b\ell)]-Hb g_0(bs)|\) by \(C(I_1+1+s)\), using total mass \(H+s\). Combine \(b=1,a\) and the affine part. For \(s<1\), \(f(s)=0\) and \(f(\ell)\le3(\ell-1)_+\), so the unit hinge suffices.
+
+For width \(R\) use the untruncated comparison. At roots and forks \(J=J_0+taJ_0(a\,\cdot)\) dominates .09 times the corresponding \(\psi\) quantity. Except for endpoints, \(\cost_R(1-\ell)_+\) lies entirely on returns. Crossings have \(\ell\ge R\) and \(|g(\ell)|\le1/R\), so they cost at most \(H/R+O(1)\). The endpoint and affine errors are \(O(R)\). This proves the second bound, and \eqref{hinge} permits passage to all paths.
+\end{proof}
+
+\subsection{Matching the optimum exactly}
+\begin{proof}[Proof of Theorem~\ref{boundary}]
+It remains to prove the failure statement. Choose two concentric radial layers with relative radial masses \(1-\lambda,\lambda\), equal centers and angular widths \(1,v\) with \(0<v<1/4\). The parameter \(\lambda>0\) will be fixed sufficiently small. Set \(R=q,\ s=qv,\ m_q=m_q(t)\). For \(s<1/3\),
+\[
+ E_q(t)=(1-\lambda)m_q\quad\text{for a.e. }q.
+\]
+Indeed the lower bound is positivity. For the reverse inequality choose a periodic optimum for the wide layer. For \(q\le1\) straight motion works. Otherwise \(d\le q\) and any unit time interval meets at most three legs in positive length since meeting four legs would include a full forward leg of length \(q>1\). Its oscillation is at least \(1/3\), so the narrow layer costs zero.
+
+For \(q\ge1/(3v)\), Lemma~\ref{wide} implies
+\begin{equation}\label{tail}
+ |E_q(t)-(1-\lambda)m_q(t)-\lambda f(qv)|\le C\lambda/q .
+\end{equation}
+In fact \(\eta=V_q-m_q\ge-2q/H\) and
+\(.09 I_1/H\le\eta+C/q+O(q/H)\) by \eqref{affine}. Insert this bound into the narrow-layer lower estimate. The coefficient of \(\eta\) is positive for \((1-\lambda)-C\lambda/.09>0\). Send \(H\to\infty\), and for the upper estimate take a sequence minimizing the wide-layer cost.
+
+Let \(J_\mu(t)=\int_0^\infty E_q(t)q^{-3}\dd q\) and \(I_t=S_a(t)/\kk\). Integration gives
+\begin{equation}\label{twolayer}
+ J_\mu(t)=(1-\lambda)I_t+\lambda v^2(1+ta^4)\wk+O(\lambda v^3).
+\end{equation}
+We also need an error bound for secants from zero. On the tail \(m_q(t)-B(q)\) and \(E_q(t)-(1-\lambda)B(q)-\lambda f(qv)\) are concave in \(t\) and uniformly \(O(1/q)\) by \eqref{affine} and \eqref{tail}. Their secant slopes from zero lie between the slopes to \(\pm\tau\), hence are \(O_\tau(1/q)\). Before the tail the error vanishes. The error for the secants of \eqref{twolayer} is therefore \(O_\tau(v^3)\). Dividing the original error directly by \(t\) would not suffice.
+
+Multiply both widths by \(\gamma=(I/J_\mu(0))^{1/2}\). Then \(\gamma\to(1-\lambda)^{-1/2}<2\). Substitution multiplies all integrated support values by \(\gamma^2\), giving optimum exactly \(P\), attained by Proposition~\ref{spect}. For any minimizing sequence on the rescaled section, the two signs of \eqref{specteq}, first sending \(j\to\infty\) and then \(t\to0^\pm\), bound \(a^4 Z(aT_j)/\kk\) on both sides by
+\[
+ \gamma^2 a^4[(1-\lambda)L(a)/\kk+\lambda v^2\wk]+O_\tau(v^3).
+\]
+Use \eqref{twolayer} at zero to eliminate \(\gamma^2(1-\lambda)\). Monotone bracketing on a finite mesh followed by refinement gives
+\[
+ \limsup_j\sup_{a\in\mathcal B}
+ \left|\frac{Z(aT_j)-L(a)}{\kk}
+ -\gamma^2\lambda v^2\wk\left(1-\frac{L(a)}{\kk I}\right)\right|
+ \le C_\lambda v^3 .
+\]
+The main term is strictly negative of order \(v^2\) uniformly by \eqref{band} and \(I<\wk\). Fix a sufficiently small positive \(v\).
+
+For a smooth width, interpolate the unscaled jump through a radial band of mass at most \(v^6\), keeping widths in \([v,1]\). Equation~\eqref{lip} changes the integrated support by \(O(v^6)\) since both minima vanish below \(q=1\). Recompute \(\gamma\) at zero, changing it by \(O(v^6)\). Use \(t=\pm v^3\) for \(v^3\le\tau\). The support error divided by \(|t|\) and the secant error from \eqref{support} are \(O(v^3)\), preserving the strict sign. The section is fixed before the spectral limit is taken.
+\end{proof}
+
+\appendix
+\section{Rational certificate and reproducibility}\label{cert}
+The proof uses the accompanying \texttt{verify.py} for the finite inequalities, and \texttt{reference.py} only for the quantitative comparison in Proposition~\ref{reference}. The calculations in \texttt{band2.py} and \texttt{profiles.py} enclose the individual ratios and the frequency comparisons. All scripts use Python 3.10 or later with the standard library, in ordinary mode with assertions enabled. Every decimal used as a bound is rational. Infinity is a right-endpoint sentinel only. No interval bound uses a numerically rounded transcendental function. The logarithms and \(\pi\) use explicit series bounds.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Routine & Role & Check on the run\\
+\midrule
+\texttt{check}&\eqref{tests} and linear cap&667 nodes\\
+\texttt{side}&\eqref{mixed}, all finite rows&47,020 nodes\\
+\texttt{mid}, \texttt{halfcheck}&height and upper slope bounds&14 rows each\\
+\texttt{target}&exclusion for \(d\ge1,\ n\le10\)&2,013 nodes\\
+\texttt{band2.py}&\eqref{band}&4 knots and 1 interior test\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts include parent nodes. Each accepted box certifies a non-strict inequality with the indicated margin, or lies outside the feasible set. Unresolved boxes are split into closed subboxes, and the depth or size guards cause failure if the subdivision does not close. We give the details needed to interpret the bounds.
+
+\paragraph{Trial bounds.}
+For \(y\in[a_0,b_0]\) take \(r\in[n-b_0,n-a_0]\) in \eqref{tests}. Bound \(y(1-y)\) above by \(b_0(1-a_0)\) and take the larger choice of denominator endpoint for a signed quotient. The second test uses the positive part of the bracket. For the cap proportional to \(y\) use either the bound on \(P_{r,0}(y)\) with \(y\ge a_0\) or cancel \(y\) in the second bound before enclosing. The row selection is in Table~\ref{rows}.
+
+\paragraph{Primitive.}
+On \([x,X]\subset[.5,\infty)\), \texttt{jr} intersects the global bounds with \(1/6\pm1/(62x)\). For finite \(X\) intersect also the midpoint value plus or minus \((X-x)/(12x)\) since \(|vJ'_0(v)|\le1/6\). In one integer cell use the signed endpoint product bounds in \(1/6+v(1-v)(v-.5)/(3t)\), \(v=\{t\}\), with \(v=1\) allowed at a right integer. Use the maximum \(1/4\) of \(v(1-v)\) if the interval contains \(1/2\).
+
+\paragraph{Mixed differences.}
+Initialize \texttt{side} with consecutive endpoints \(0,.5,2,8,\infty\) for \(A\), \(.5,1,4,8,\infty\) for \(b\), and \(0\le z\le2u\). Discard only by \(A+b\ge1\) and \(b+z\ge2l\vartheta\). Upper bound \(P_0\) by the lower endpoint of \(z\) and upper endpoint of \(b\). For small \(A\) bound \(V/A\) below by \(1/2-A_{\max}/3-D/(2l)\), use \(M/A_{\max}\) in the cap and \(U/A\le k\). The right side at zero perturbation minus \(10^{-9}\) must have nonnegative lower bound before multiplication back by the lower endpoint of \(A\). Test \eqref{mix1}, \eqref{mix2} or the direct four-term enclosure using the strengthened lower endpoints for \(A+b,b+z\). For large \(A\), one more test cancels part of the slope in \eqref{mix2} using \(1-P_0\ge z/(2u)\) in the first term of \eqref{mixed}. Subdivide a longest normalized coordinate, splitting an infinite interval at twice its lower endpoint.
+
+\paragraph{Heights.}
+In \texttt{mid} the lower endpoint of \(s\) gives a lower bound on \(j\) and an upper bound on \(Y\), since \(j\) increases weakly and the threshold decreases. Use the lower endpoint of \(p\) for both increment bounds and \(p\le s\) to bound \(1-p\) below. In \texttt{halfcheck} the height test uses a decreasing affine right side. The slope test first removes fully capped intervals and then uses the two lower bounds on \(1-x/(2r)\) in Lemma~\ref{charge}. The \(10^{-9}\) margins cover the signed perturbation.
+
+\paragraph{Exclusion and band.}
+Start \texttt{target} on \([0,1]\times[1,2n]\) in \((y,d)\). Discard boxes only when \(d_{\min}>2r_{\max}\). Use the nonnegative upper enclosure of the smaller trial bound in \eqref{tests}. Across an integer in \(r+d\), use zero for the lower bound of \(\Delta\), otherwise use the smaller endpoint product \(v(1-v)\) and lower bounds on the remaining nonnegative factors. Acceptance requires a strict gap above \(10^{-6}\). The extra 100-interval check in \texttt{verify.py} uses 35 bisections per polynomial and a degree-21 alternating logarithm enclosure. It tests only the weaker bound \(L/\kk-\wk>.007\), and is unnecessary for \eqref{band}. The auxiliary programs \texttt{paths.py} and \texttt{walks.py} check the assignment of crossing groups on finitely many polygonal paths. The latter enumerates all 13-step unit walks and integer widths 2 through 6. For a wall \(k+\lambda\), \(0<\lambda<1\), the step indices do not change with \(\lambda\), and it cancels in the doubled backward time. Neither diagnostic is used in the universal proof.
+
+\paragraph{Additional check of \eqref{mixed}.}
+The supplement also gives a separate implementation, \texttt{bernstein.py}, that reads the finite rows of Table~\ref{rows} from \texttt{rows.txt}. The runner checks these against the primary program and, when supplied, the manuscript source. It uses different subdivisions and a \(10^{-8}\) allowance. On each integer cell, \(N(x)=xJ_0(x)\) is cubic with \(N'(x)=v(1-v)\), \(v=\{x\}\). On \([a,b]\) within a cell the ratio \(N(x)/x\) lies between the extreme ratios of their Bernstein coefficients in degree three, by positivity of the basis and of the denominator coefficients. Besides the endpoint values the two ratios are
+\[
+ \frac{3N(a)+(b-a)N'(a)}{2a+b},\qquad
+ \frac{3N(b)-(b-a)N'(b)}{a+2b}.
+\]
+This check shares the analytic reductions of Section~\ref{tree}. The additional script \texttt{other.py} also tests the trial caps, heights and delay exclusions. For example it treats the two trial expressions as cubic numerators over positive affine denominators. On a test interval the cubic Bernstein coefficients are obtained by interpolation at the endpoints and both trisection points. In the intermediate-height test it suffices at fixed \(p\) to use \(s=\max(p,1/4)\) because \(Y\) and \(Y/s\) are nonincreasing. Both scripts are supplementary.
+
+\section*{Author contribution and use of AI}
+Puyi Sun directed the research and set its priorities. He made the behaviour of the counting function at lower frequencies along a minimizing sequence the central question. He called for tests of nonperiodic competitors and changes of cross-section, and required separate checks of the analytic arguments and the finite computations.
+
+\smallskip
+\noindent OpenAI ChatGPT and Codex were used in developing mathematical arguments, exploring counterexamples, preparing and testing verification code, comparing literature, and drafting and revising the manuscript. These uses included substantive mathematical work.
+
+\smallskip
+\noindent The accompanying scripts and reference outputs specify the computational part of the argument. Computational checks cover the specified inequalities and do not certify the analytic reductions. This preprint has not been peer reviewed.
+
+\smallskip
+\noindent\small{\copyright\ 2026 Puyi Sun. The text and data are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The accompanying Python code is licensed under the MIT License.}\normalsize
+
+\begin{thebibliography}{9}
+\bibitem{BK} D. Barseghyan and A. Khrabustovskyi,
+\emph{Spectral estimates for Dirichlet Laplacian on tubes with exploding twisting velocity},
+Operators and Matrices \textbf{13} (2019), 311--322.
+\href{https://doi.org/10.7153/oam-2019-13-21}{doi:10.7153/oam-2019-13-21}.
+\bibitem{BR} P. Briet, H. Kova\v{r}\'ik, G. Raikov and E. Soccorsi,
+\emph{Eigenvalue asymptotics in a twisted waveguide},
+Communications in Partial Differential Equations \textbf{34} (2009), 818--836.
+\href{https://doi.org/10.1080/03605300902892337}{doi:10.1080/03605300902892337}.
+\bibitem{K} D. Krej\v{c}i\v{r}\'ik,
+\emph{Waveguides with asymptotically diverging twisting},
+Applied Mathematics Letters \textbf{46} (2015), 7--10.
+\href{https://arxiv.org/abs/1407.4028}{arXiv:1407.4028}.
+\bibitem{S0} S. Schubr,
+\emph{Weyl Laws and Angular Stability for Rapidly Twisted Tubes},
+Luminary Research Archive, LO-2026-0033, edition 2, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.24472951}{doi:10.5281/zenodo.24472951}.
+\bibitem{S} S. Schubr,
+\emph{Non-classical Weyl laws for Dirichlet tubes with diverging twisting},
+Luminary Research Archive, LO-2026-0164, preprint (2026).
+\href{https://research.luminaryoddities.org/LO-2026-0164/v/2}{Edition 2, 24 December 2026},
+\href{https://doi.org/10.5281/zenodo.25599400}{doi:10.5281/zenodo.25599400}.
+\bibitem{V} M. van den Berg, \emph{On the spectrum of the Dirichlet Laplacian for horn-shaped regions in \(\R^n\) with infinite volume}, Journal of Functional Analysis \textbf{58} (1984), 150--156.
+\end{thebibliography}
+\end{document}

@@ -17,3 +17,14 @@ repository-code: "https://github.com/PYCSON/twisted-tube-verification"
 license:
   - CC-BY-4.0
   - MIT
+preferred-citation:
+  type: unpublished
+  title: "Spectral rigidity at the minimum counting density of a rapidly twisted tube"
+  authors:
+    - family-names: "Sun"
+      given-names: "Puyi"
+      orcid: "https://orcid.org/0009-0004-1644-5300"
+  year: 2026
+  version: "0.1.0-rc.4"
+  notes: "Preprint RC4, not peer reviewed."
+  url: "https://github.com/PYCSON/twisted-tube-verification"
