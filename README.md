@@ -1,0 +1,24 @@
+# Verification for Spectral rigidity at the minimum counting density of a rapidly twisted tube
+
+Puyi Sun · Release candidate 0.1.0-rc.3
+
+Run `python3 reproduce.py` in the extracted software directory. In the manuscript bundle run `python3 anc/reproduce.py waveguides.tex` from the root to check the parameter table against the manuscript as well. Use CPython 3.10 or later in ordinary mode with assertions enabled. The reference run used CPython 3.12.16. No dependencies outside the standard library and no network access are needed. Use LF line endings.
+
+The runner compares SHA-256 digests, checks the fourteen finite parameter rows against the primary implementation, executes the checks in isolated subprocesses and compares their standard output with the logs under `expected/`. Stop on any nonzero exit, failed assertion or output mismatch. Do not run with -O. `rows.txt` is the exact 14-line excerpt of the finite part of Table 1. The analytic last row is handled separately in the paper.
+
+## Which conclusions use the calculations?
+
+| Script | Role and limits |
+| --- | --- |
+| verify.py | Primary finite inequalities in Sections 3, 5 and 6, plus scalar checks. The historical 100-interval test yields the weaker lower bound .007 in units of K-star. It does not establish the new shape assertion. |
+| reference.py | Proposition 8.1. Reference threshold and a 20-cell upper trial, scaled by 100 million. The elementary strict gap K-star/4000 needs no script. |
+| band2.py | Theorem 1.1, Section 8.3. Quadratic root enclosures, geometric series, three secants in squared frequency and the comparison of .598 with .600. Also bounds the three main ratios and re-evaluates the reference threshold via a cubic and a shorter tail. |
+| profiles.py | Uses bisection and logarithm enclosures. Checks the numerical comparisons by a second route, with the same finite list and analytic tail estimates. Ratios and the interior advantage are scaled by ten million, secants by a million. |
+| bernstein.py | Cross-check of the mixed difference in Proposition 5.1. Cubic control ratios, a different starting partition and allowance of 10^(-8). Counts include internal nodes. |
+| other.py | Alternative finite enclosures for trial, height, slope and large-delay bounds. Uses helper functions from bernstein.py. |
+| paths.py | Diagnostic on 120 seeded polygonal inputs and their reflections. |
+| walks.py | Diagnostic on all 13-step unit walks at integer widths 2 to 6, including reversal of time. Crossing groups are tested on open wall cells. Orientation counts are not counts of distinct mathematical paths. |
+
+The last two scripts are finite tests. They cannot certify any assertion about all paths. The enclosures also rely on the analytic proof connecting the spectral problem to the scalar estimates. Separate implementations do not constitute independent peer review.
+
+The manuscript contains a declaration explaining the use of ChatGPT and Codex in mathematics, code, literature comparison and writing. The repository contains the verification materials for this manuscript version.
