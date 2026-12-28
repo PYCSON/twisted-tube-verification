@@ -2,9 +2,15 @@
 
 **Puyi Sun** · 28 December 2026 · Preprint RC4 (0.1.0-rc.4) · **Not peer reviewed**
 
-[Read the paper (PDF)](waveguides.pdf) · [LaTeX source](waveguides.tex) · [Licences](LICENSE.md)
+[Zenodo archive](https://zenodo.org/records/25706533) · [Read the paper (PDF)](waveguides.pdf) · [LaTeX source](waveguides.tex) · [Licences](LICENSE.md)
 
 How much can changes in the direction of twisting reduce the number of Dirichlet eigenvalues below a given energy? The paper studies a rapidly twisted annular sector. It describes how attaining the minimum along a sequence constrains counts at lower frequencies, gives a sharp square-root stability estimate, and presents a two-layer cross-section where the rigidity fails.
+
+## Citation
+
+Sun, P. (2026). *Spectral rigidity at the minimum counting density of a rapidly twisted tube* (Version 0.1.0-rc.4) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25706533](https://doi.org/10.5281/zenodo.25706533)
+
+Use the DOI above to cite the exact version. The [all-versions DOI](https://doi.org/10.5281/zenodo.25706532) identifies the work across revisions.
 
 ## Reproduce the computations
 

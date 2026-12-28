@@ -27,4 +27,5 @@ preferred-citation:
   year: 2026
   version: "0.1.0-rc.4"
   notes: "Preprint RC4, not peer reviewed."
-  url: "https://github.com/PYCSON/twisted-tube-verification"
+  doi: "10.5281/zenodo.25706533"
+  url: "https://zenodo.org/records/25706533"
