@@ -1,0 +1,32 @@
+rows 667
+row 1 268
+row 2 536
+row 3 3434
+row 4 7658
+row 5 11566
+row 6 10286
+row 7 6998
+row 8 2004
+row 9 1052
+row 10 1710
+row 11 254
+row 12 1124
+row 13 84
+row 14 46
+1 Counter({'m': 7, 't': 1, 's': 1})
+2 Counter({'m': 7, 't': 1, 's': 1})
+3 Counter({'m': 7, 't': 1, 's': 1})
+4 Counter({'m': 15, 's': 5, 't': 1})
+5 Counter({'m': 27, 's': 5, 't': 1})
+6 Counter({'m': 23, 's': 9, 't': 1})
+7 Counter({'m': 19, 's': 5, 't': 1})
+8 Counter({'m': 9, 's': 5, 't': 1})
+9 Counter({'m': 7, 't': 1, 's': 1})
+10 Counter({'m': 7, 's': 5, 't': 1})
+11 Counter({'m': 3, 't': 1, 's': 1})
+12 Counter({'m': 7, 't': 1, 's': 1})
+13 Counter({'m': 3, 't': 1, 's': 1})
+14 Counter({'m': 3, 't': 1, 's': 1})
+target 2013
+band floor in millionths 7087
+scalar checks passed

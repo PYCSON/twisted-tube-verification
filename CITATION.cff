@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this verification package if you use its computations."
+title: "Verification code for Spectral rigidity at the minimum counting density of a rapidly twisted tube"
+type: software
+authors:
+  - family-names: "Sun"
+    given-names: "Puyi"
+version: "0.1.0-rc.3"
+abstract: "Exact rational inequalities, integration bounds and finite polygonal-path diagnostics for a spectral optimization problem in twisted tubes."
+keywords:
+  - spectral theory
+  - Dirichlet Laplacian
+  - twisted waveguides
+  - computer-assisted proof

@@ -1,0 +1,7 @@
+a = 1 outward bounds x 10^7: 9917297 9920000
+a = 1/2 outward bounds x 10^7: 10221709 10277098
+a = 3/5 outward bounds x 10^7: 11776159 11808213
+squared-frequency secant x 10^6 97717
+squared-frequency secant x 10^6 91623
+squared-frequency secant x 10^6 80976
+interior advantage x 10^7 241

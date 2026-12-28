@@ -1,0 +1,9 @@
+band lower bounds at knots x 10^7 [(Fraction(1, 4), 91174), (Fraction(25, 81), 660681), (Fraction(16, 49), 710294), (Fraction(9, 25), 730330)]
+profile 1 9917297 9920000
+profile 1/2 10221709 10277098
+profile 3/5 11776159 11808213
+secant 25/81 97717
+secant 16/49 91623
+secant 9/25 80976
+turn lower x 10^7 241
+monotone lower, trial upper x 10^8 99667115 99197159

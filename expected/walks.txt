@@ -1,0 +1,1 @@
+All 13-step walks [('crossings', 60940), ('full-height', 366), ('groups', 27432), ('partial', 486), ('short-root', 27066), ('walk-width', 40960), ('whole', 26946)]

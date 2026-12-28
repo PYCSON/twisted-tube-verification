@@ -1,0 +1,3 @@
+reference ratio, lower rounded down x 10^8: 99667114
+trial ratio, upper rounded up x 10^8: 99197159
+separation, lower rounded down x 10^8: 469955

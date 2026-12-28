@@ -1,0 +1,1 @@
+crossings, charged groups, full, whole, early [41484, 2866, 1088, 1660, 1206]
