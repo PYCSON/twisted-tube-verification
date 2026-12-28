@@ -5,10 +5,15 @@ type: software
 authors:
   - family-names: "Sun"
     given-names: "Puyi"
-version: "0.1.0-rc.3"
+    orcid: "https://orcid.org/0009-0004-1644-5300"
+version: "0.1.0-rc.4"
 abstract: "Exact rational inequalities, integration bounds and finite polygonal-path diagnostics for a spectral optimization problem in twisted tubes."
 keywords:
   - spectral theory
   - Dirichlet Laplacian
   - twisted waveguides
   - computer-assisted proof
+repository-code: "https://github.com/PYCSON/twisted-tube-verification"
+license:
+  - CC-BY-4.0
+  - MIT

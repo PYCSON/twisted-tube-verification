@@ -1,0 +1,22 @@
+{
+  "title": "Verification code for Spectral rigidity at the minimum counting density of a rapidly twisted tube",
+  "version": "0.1.0-rc.4",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Sun, Puyi",
+      "orcid": "0009-0004-1644-5300"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "spectral theory",
+    "twisted waveguides",
+    "Dirichlet Laplacian",
+    "eigenvalue counting",
+    "spectral optimization"
+  ],
+  "description": "<p>The software checks scalar estimates in a preprint on the minimum counting density of a rapidly twisted annular sector. It includes six rational computations, two finite path diagnostics and their reference outputs. Computational checks cover the specified inequalities and do not certify the analytic reductions. The preprint has not been peer reviewed.</p><p>Puyi Sun directed the research and set its priorities. He made the behaviour of the counting function at lower frequencies along a minimizing sequence the central question. He called for tests of nonperiodic competitors and changes of cross-section, and required separate checks of the analytic arguments and the finite computations.</p><p>OpenAI ChatGPT and Codex were used in developing mathematical arguments, exploring counterexamples, preparing and testing verification code, comparing literature, and drafting and revising the manuscript. These uses included substantive mathematical work.</p>",
+  "notes": "Text, tables and reference outputs are licensed under CC BY 4.0. Original Python programs are licensed under MIT."
+}
